@@ -1,0 +1,3849 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="سوبر ماركت السرسك" />
+  <meta name="theme-color" content="#18883C" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>سوبر ماركت السرسك | SARSAK MALL</title>
+  <style>
+    :root {
+      --green: #18883C;
+      --green-dark: #147232;
+      --green-soft: #e8f5ec;
+      --blue: #0B56A4;
+      --navy: #0B1B3B;
+      --navy-dark: #061024;
+      --navy-card: #122449;
+      --red: #dc2626;
+      --red-soft: #fde8e8;
+      --bg: #ffffff;
+      --surface: #f5f6f8;
+      --pill: #eaecee;
+      --border: #e5e8ee;
+      --text: #0B1B3B;
+      --muted: #64748b;
+      --shadow-sm: 0 2px 8px rgba(11, 27, 59, 0.06);
+      --shadow-md: 0 6px 20px rgba(11, 27, 59, 0.10);
+      --shadow-nav: 0 8px 28px rgba(11, 27, 59, 0.12);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #eef1f5;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", Tahoma, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      box-shadow: 0 0 40px rgba(11, 27, 59, 0.08);
+      overflow-x: clip;
+    }
+
+    @media (max-width: 460px) {
+      body { background: var(--bg); }
+      .app-shell { max-width: 100%; box-shadow: none; }
+    }
+
+    .screen {
+      display: none;
+      min-height: 100vh;
+      background: var(--bg);
+      padding-bottom: calc(96px + var(--safe-bottom));
+    }
+    .screen.active { display: block; }
+    .screen.no-nav { padding-bottom: calc(28px + var(--safe-bottom)); }
+    .screen.admin-theme {
+      background: var(--navy-dark);
+      color: #f8fafc;
+      padding-bottom: calc(36px + var(--safe-bottom));
+    }
+
+    /* ===== BRAND LOGO ===== */
+    .brand-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .brand-badge-lg {
+      width: auto;
+      height: auto;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      border-radius: 0;
+    }
+    .brand-logo-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* ===== TOP HEADERS ===== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(10px + var(--safe-top)) 16px 10px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(229, 232, 238, 0.55);
+    }
+
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+    }
+    .top-pill-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      color: var(--navy);
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .top-pill-btn:active { background: var(--pill); }
+
+    .cart-label-circle {
+      height: 44px;
+      min-width: 62px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .sub-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(58px + var(--safe-top));
+      padding: calc(10px + var(--safe-top)) 16px 10px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .sub-header-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0;
+    }
+    .circle-back-btn {
+      position: absolute;
+      inset-inline-start: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .circle-back-btn:active { background: var(--surface); }
+    html[dir="ltr"] .circle-back-btn svg { transform: rotate(180deg); }
+
+    /* ===== HERO CAROUSEL ===== */
+    .hero-wrap {
+      padding: 14px 16px 6px;
+    }
+    .hero-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-track::-webkit-scrollbar { display: none; }
+    .hero-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      position: relative;
+      height: 186px;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 18px;
+      color: #fff;
+    }
+    .hero-slide-content {
+      position: relative;
+      z-index: 2;
+      max-width: 64%;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.25;
+      margin: 0 0 6px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    }
+    .hero-sub {
+      display: inline-block;
+      background: #dc2626;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 8px;
+      transform: rotate(-2deg);
+    }
+    .hero-art {
+      position: relative;
+      z-index: 2;
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.18);
+      border-radius: 24px;
+      backdrop-filter: blur(4px);
+      overflow: hidden;
+    }
+    .hero-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 0 4px;
+    }
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #d7dce4;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .hero-dot.active {
+      width: 10px;
+      height: 10px;
+      background: var(--navy);
+    }
+
+    /* ===== SECTION HEADERS ===== */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px 10px;
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0;
+    }
+    .see-all-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: none;
+      background: transparent;
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    html[dir="ltr"] .see-all-btn svg { transform: rotate(180deg); }
+
+    /* ===== PRODUCT GRIDS & CARDS ===== */
+    .products-row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 2px 16px 12px;
+      scrollbar-width: none;
+    }
+    .products-row::-webkit-scrollbar { display: none; }
+    .products-row .product-card {
+      flex: 0 0 calc(50% - 6px);
+      min-width: 162px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 4px 16px 16px;
+    }
+
+    .product-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: 0 2px 6px rgba(11, 27, 59, 0.03);
+    }
+    .product-img-wrap {
+      position: relative;
+      height: 126px;
+      border-radius: 12px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .product-emoji-art {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      border-radius: 12px;
+    }
+    .discount-badge {
+      position: absolute;
+      top: 4px;
+      inset-inline-end: 4px;
+      background: var(--red-soft);
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 8px;
+      direction: ltr;
+    }
+    .fav-btn {
+      position: absolute;
+      top: 4px;
+      inset-inline-start: 4px;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: none;
+      background: #f1f3f6;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .fav-btn.active {
+      background: #fee2e2;
+      color: var(--red);
+    }
+    .product-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.4;
+      min-height: 38px;
+      margin: 0 0 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 1px;
+    }
+    .price-now {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--red);
+      direction: ltr;
+    }
+    .price-now.regular {
+      color: var(--navy);
+    }
+    .price-old {
+      font-size: 12px;
+      font-weight: 600;
+      color: #6b7280;
+      text-decoration: line-through;
+      direction: ltr;
+    }
+    .price-unit {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .add-cart-btn {
+      width: 100%;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.3px solid var(--green);
+      background: #fff;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .add-cart-btn:active {
+      background: var(--green-soft);
+    }
+
+    .qty-stepper {
+      width: 100%;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.3px solid var(--green);
+      background: var(--green-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+    .qty-stepper button {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: var(--green);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qty-stepper span {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    /* ===== FLOATING CAPSULE BOTTOM NAV ===== */
+    .bottom-nav-wrap {
+      position: fixed;
+      bottom: calc(12px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 412px;
+      z-index: 60;
+      pointer-events: none;
+    }
+    .bottom-nav {
+      pointer-events: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(229, 232, 238, 0.9);
+      border-radius: 999px;
+      padding: 5px;
+      box-shadow: var(--shadow-nav);
+    }
+    .nav-item {
+      position: relative;
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .nav-item.active {
+      background: var(--pill);
+      color: var(--green);
+    }
+    .nav-badge {
+      position: absolute;
+      top: 4px;
+      inset-inline-end: 18%;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-green {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 12px;
+      background: var(--green);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-green:active { background: var(--green-dark); }
+    .btn-green:disabled {
+      background: #e2e5ea;
+      color: #9aa3b2;
+      cursor: not-allowed;
+    }
+    .btn-green-outline {
+      width: 100%;
+      height: 48px;
+      border: 1.4px solid var(--green);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--green);
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-green-outline:active { background: var(--green-soft); }
+
+    /* ===== MORE SCREEN ===== */
+    .more-body { padding: 14px 16px 24px; }
+    .lang-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--pill);
+      border-radius: 999px;
+      padding: 4px;
+      margin: 14px 0 18px;
+    }
+    .lang-btn {
+      height: 38px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .lang-btn.active {
+      background: #fff;
+      color: var(--green);
+      box-shadow: var(--shadow-sm);
+    }
+    .menu-row {
+      width: 100%;
+      border: none;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 4px;
+      border-bottom: 1px solid #f0f2f5;
+      color: var(--navy);
+      font-size: 15.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .menu-row:active { background: var(--surface); }
+    .menu-row-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .menu-row-icon {
+      width: 24px;
+      height: 24px;
+      color: #475569;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .menu-chevron {
+      color: #64748b;
+      display: inline-flex;
+    }
+    html[dir="ltr"] .menu-chevron svg { transform: rotate(180deg); }
+    .menu-section-bar {
+      background: var(--surface);
+      margin: 10px -16px 4px;
+      padding: 9px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* ===== CUSTOMER LOGIN & OTP ===== */
+    .auth-wrap {
+      padding: calc(16px + var(--safe-top)) 20px 28px;
+    }
+    .auth-top-close {
+      display: flex;
+      justify-content: flex-start;
+      margin-bottom: 18px;
+    }
+    .auth-logo-row {
+      display: flex;
+      justify-content: flex-start;
+      margin-bottom: 22px;
+    }
+    .auth-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--navy);
+      margin: 0 0 18px;
+    }
+    .field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .field-label .req { color: var(--red); }
+    .text-input {
+      width: 100%;
+      height: 48px;
+      border-radius: 12px;
+      border: 1.4px solid var(--border);
+      background: #fff;
+      padding: 0 14px;
+      font-size: 15.5px;
+      color: var(--navy);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .text-input:focus { border-color: var(--green); }
+    .text-input.phone-focused { border-color: var(--green); }
+    .text-input:disabled, .text-input.readonly {
+      background: #f3f4f6;
+      color: #334155;
+    }
+    .auth-terms {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-top: 18px;
+    }
+    .auth-terms button {
+      border: none;
+      background: transparent;
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: underline;
+      padding: 0;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .otp-boxes {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin: 26px 0 22px;
+      direction: ltr;
+    }
+    .otp-box {
+      width: 62px;
+      height: 52px;
+      flex: 0 0 62px;
+      min-width: 0;
+      padding: 0;
+      border-radius: 11px;
+      border: 1.3px solid #d5dbe4;
+      background: #fff;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .otp-box:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 2.5px rgba(24, 136, 60, 0.12);
+    }
+    .otp-timer-line {
+      font-size: 14px;
+      color: #334155;
+      text-align: start;
+      margin-top: 8px;
+    }
+    .otp-resend-btn {
+      border: none;
+      background: transparent;
+      color: var(--green);
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0;
+      text-decoration: underline;
+    }
+
+    /* Simulated iOS SMS Banner */
+    .sms-banner {
+      position: fixed;
+      top: calc(10px + var(--safe-top));
+      left: 50%;
+      transform: translate(-50%, -160%);
+      width: calc(100% - 24px);
+      max-width: 416px;
+      z-index: 120;
+      background: rgba(142, 142, 147, 0.94);
+      backdrop-filter: blur(20px);
+      color: #fff;
+      border-radius: 22px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .sms-banner { display: none; }
+    .sms-banner.show {
+      display: flex;
+      transform: translate(-50%, 0);
+    }
+    .sms-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: #c7d2fe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .sms-mini-badge {
+      position: absolute;
+      bottom: -2px;
+      inset-inline-start: -2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 5px;
+      background: #34c759;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #fff;
+    }
+
+    /* ===== SEARCH SCREEN ===== */
+    .search-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: calc(10px + var(--safe-top)) 14px 10px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+    .search-back-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--navy);
+    }
+    html[dir="ltr"] .search-back-circle svg { transform: rotate(180deg); }
+    .search-input-pill {
+      flex: 1;
+      height: 42px;
+      border-radius: 999px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+    }
+    .search-input-pill input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 15px;
+      color: var(--navy);
+      outline: none;
+    }
+    .search-clear-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: none;
+      background: #cbd5e1;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-cancel-btn {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .suggestion-row {
+      width: 100%;
+      border: none;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      border-bottom: 1px solid #f4f6f8;
+      cursor: pointer;
+      text-align: start;
+    }
+    .suggestion-row:active { background: var(--surface); }
+    .show-all-results-row {
+      width: 100%;
+      border: none;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--green);
+      cursor: pointer;
+    }
+
+    /* ===== CART EMPTY & FILLED ===== */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 58px 28px 36px;
+    }
+    .empty-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--navy);
+      margin: 22px 0 8px;
+    }
+    .empty-sub {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0 0 24px;
+      line-height: 1.5;
+    }
+    .empty-cta {
+      width: 168px;
+      height: 46px;
+      border: none;
+      border-radius: 10px;
+      background: var(--green);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+    }
+    .cart-item-img {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 32px;
+    }
+    .cart-item-img img { width: 100%; height: 100%; object-fit: contain; }
+    .summary-card {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 14px 0;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #334155;
+    }
+    .summary-row.total {
+      font-size: 16.5px;
+      font-weight: 900;
+      color: var(--navy);
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 10px;
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+
+    /* ===== CATEGORIES CHIPS ===== */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 14px 16px 8px;
+    }
+    .cat-tile {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      padding: 14px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: start;
+      transition: all 0.15s ease;
+    }
+    .cat-tile.active {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+    .cat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .cat-name { font-size: 14px; font-weight: 800; color: var(--navy); }
+    .cat-count { font-size: 12px; color: var(--muted); }
+
+    /* ===== MODALS ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(11, 27, 59, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 24px 20px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      inset-inline-start: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--navy);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* ===== SPLASH SCREEN ===== */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .splash-screen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-logo-wrap {
+      width: 190px;
+      animation: splashPop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .splash-tagline {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.2px;
+      animation: splashPop 0.7s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .splash-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green);
+      animation: splashPop 0.7s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes splashPop {
+      from { opacity: 0; transform: scale(0.9) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* ===== SALES / PROFIT KPI & TABLE ===== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .kpi-box {
+      background: var(--navy-card);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+      display: block;
+    }
+    .kpi-val {
+      font-size: 18px;
+      font-weight: 900;
+      color: #4ade80;
+    }
+    .sales-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+    .sales-table th {
+      text-align: right;
+      color: #94a3b8;
+      font-weight: 700;
+      padding: 7px 4px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .sales-table td {
+      padding: 8px 4px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      color: #f8fafc;
+      vertical-align: middle;
+    }
+    .perm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+    .perm-check {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      background: rgba(6,16,36,0.45);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 9px;
+      padding: 7px 9px;
+      cursor: pointer;
+    }
+    .perm-check input { accent-color: var(--green); width: 15px; height: 15px; }
+    .perm-badge {
+      display: inline-block;
+      background: rgba(24,136,60,0.22);
+      color: #86efac;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      margin: 2px 2px 0 0;
+    }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: calc(92px + var(--safe-bottom));
+      left: 50%;
+      transform: translate(-50%, 24px);
+      background: rgba(11, 27, 59, 0.94);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      z-index: 130;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      max-width: 90%;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ===== PROFILE SCREEN ===== */
+    .profile-form { padding: 18px 16px 32px; }
+    .form-group { margin-bottom: 16px; }
+    .date-wrap { position: relative; }
+    .date-wrap input { padding-inline-start: 42px; }
+    .date-icon {
+      position: absolute;
+      inset-inline-start: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--green);
+      pointer-events: none;
+    }
+    .delete-account-btn {
+      display: block;
+      margin: 18px auto 0;
+      border: none;
+      background: transparent;
+      color: var(--red);
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* ===== ADMIN SCREENS (SEPARATE DARK NAVY THEME) ===== */
+    .admin-login-box {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px 20px;
+      background: linear-gradient(160deg, #061024 0%, #0d2247 100%);
+    }
+    .admin-card {
+      background: var(--navy-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 22px 18px;
+    }
+    .admin-input {
+      width: 100%;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(6, 16, 36, 0.6);
+      color: #fff;
+      padding: 0 12px;
+      font-size: 14.5px;
+      outline: none;
+    }
+    .admin-input:focus { border-color: #22c55e; }
+    .admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(14px + var(--safe-top)) 16px 12px;
+      background: #0a1834;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 12px 16px;
+      scrollbar-width: none;
+    }
+    .admin-tabs::-webkit-scrollbar { display: none; }
+    .admin-tab {
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: transparent;
+      color: #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .admin-tab.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .admin-body { padding: 0 16px 24px; }
+    .admin-list-item {
+      background: var(--navy-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .admin-pill-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .code-area {
+      width: 100%;
+      height: 280px;
+      background: #030916;
+      color: #86efac;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      direction: ltr;
+      text-align: left;
+    }
+    .hidden { display: none !important; }
+    .list-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ================= 5-SECOND WELCOME SPLASH ================= -->
+    <div id="splashScreen" class="splash-screen">
+      <div class="splash-logo-wrap">
+        <svg class="brand-logo-svg" viewBox="0 0 160 92">
+          <text x="80" y="34" text-anchor="middle" font-size="31" font-weight="900" fill="#0B56A4" font-family="Arial, sans-serif">SARSAK</text>
+          <text x="94" y="57" text-anchor="middle" font-size="23" font-weight="900" fill="#18883C" font-family="Arial, sans-serif">MALL</text>
+          <path d="M12 66 Q80 54 148 68" stroke="#0B56A4" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <text x="52" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#0B56A4">سرسك مول</text>
+        </svg>
+      </div>
+      <div class="splash-tagline">أهلاً بك في سوبر ماركت السرسك</div>
+      <div class="splash-sub">جودة وأسعار منافسة يومياً</div>
+    </div>
+
+    <!-- SIMULATED iOS SMS NOTIFICATION -->
+    <div id="smsBanner" class="sms-banner" onclick="autoFillOtpFromBanner()">
+      <div class="sms-avatar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span class="sms-mini-badge">
+          <svg width="9" height="9" viewBox="0 0 24 24" fill="#fff"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </span>
+      </div>
+      <div style="flex:1; min-width:0;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:13.5px;">SarsakMall</strong>
+          <span style="font-size:11.5px; opacity:0.9;" id="smsTimeLabel">الآن</span>
+        </div>
+        <div style="font-size:13px; margin-top:2px;" id="smsBannerText">كود التفعيل الخاص بك هو: 8817</div>
+      </div>
+    </div>
+
+    <!-- ================= HOME SCREEN ================= -->
+    <section id="screen-home" class="screen active">
+      <header class="top-header">
+        <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+          <button class="brand-badge" onclick="goScreen('home')" aria-label="سرسك مول">
+            <svg class="brand-logo-svg" viewBox="0 0 100 72">
+              <text x="50" y="27" text-anchor="middle" font-size="22" font-weight="900" fill="#0B56A4" font-family="Arial, sans-serif">SARSAK</text>
+              <text x="56" y="45" text-anchor="middle" font-size="18" font-weight="900" fill="#18883C" font-family="Arial, sans-serif">MALL</text>
+              <path d="M10 53 Q50 43 90 54" stroke="#0B56A4" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <text x="34" y="67" text-anchor="middle" font-size="13" font-weight="800" fill="#0B56A4">سرسك مول</text>
+            </svg>
+          </button>
+          <button id="homeUserChip" class="hidden" onclick="goScreen('profile')" style="display:inline-flex; align-items:center; gap:5px; max-width:142px; padding:6px 10px; border-radius:999px; border:1px solid var(--border); background:#f8fafc; color:var(--navy); font-size:12px; font-weight:800; cursor:pointer; box-shadow:var(--shadow-sm);" title="تعديل المعلومات الشخصية">
+            <span id="homeUserChipText" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </button>
+        </div>
+
+        <div class="top-pill">
+          <button class="top-pill-btn" onclick="openQrModal()" title="بطاقة التسوق">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/>
+            </svg>
+          </button>
+          <button class="top-pill-btn" onclick="openSearch()" title="بحث">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button class="top-pill-btn" onclick="goScreen('more')" title="المزيد">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="hero-wrap">
+        <div id="heroTrack" class="hero-track"></div>
+        <div id="heroDots" class="hero-dots"></div>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="featuredOffers">عروض مميزة</h2>
+        <button class="see-all-btn" onclick="goScreen('offers')">
+          <span data-i18n="seeAll">عرض الكل</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5m6 6-6-6 6-6"/></svg>
+        </button>
+      </div>
+      <div id="featuredRow" class="products-row"></div>
+
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="latestProducts">أحدث المنتجات</h2>
+        <button class="see-all-btn" onclick="goScreen('categories')">
+          <span data-i18n="seeAll">عرض الكل</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5m6 6-6-6 6-6"/></svg>
+        </button>
+      </div>
+      <div id="latestGrid" class="products-grid"></div>
+    </section>
+
+    <!-- ================= CATEGORIES SCREEN ================= -->
+    <section id="screen-categories" class="screen">
+      <header class="top-header">
+        <div class="cart-label-circle" data-i18n="categories">الأقسام</div>
+        <div class="top-pill">
+          <button class="top-pill-btn" onclick="openQrModal()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg></button>
+          <button class="top-pill-btn" onclick="openSearch()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg></button>
+          <button class="top-pill-btn" onclick="goScreen('more')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        </div>
+      </header>
+      <div id="catGrid" class="cat-grid"></div>
+      <div class="section-head">
+        <h2 class="section-title" id="catProductsTitle">جميع الأصناف</h2>
+      </div>
+      <div id="catProductsGrid" class="products-grid"></div>
+    </section>
+
+    <!-- ================= OFFERS SCREEN ================= -->
+    <section id="screen-offers" class="screen">
+      <header class="top-header">
+        <div class="cart-label-circle" data-i18n="offers">العروض</div>
+        <div class="top-pill">
+          <button class="top-pill-btn" onclick="openQrModal()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg></button>
+          <button class="top-pill-btn" onclick="openSearch()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg></button>
+          <button class="top-pill-btn" onclick="goScreen('more')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        </div>
+      </header>
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="bestDiscounts">أقوى الخصومات</h2>
+      </div>
+      <div id="offersGrid" class="products-grid"></div>
+    </section>
+
+    <!-- ================= CART SCREEN ================= -->
+    <section id="screen-cart" class="screen">
+      <header class="top-header">
+        <div class="cart-label-circle" data-i18n="cart">العربة</div>
+        <div class="top-pill">
+          <button class="top-pill-btn" onclick="openQrModal()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg></button>
+          <button class="top-pill-btn" onclick="openSearch()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg></button>
+          <button class="top-pill-btn" onclick="goScreen('more')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        </div>
+      </header>
+      <div id="cartContent"></div>
+    </section>
+
+    <!-- ================= SEARCH SCREEN ================= -->
+    <section id="screen-search" class="screen no-nav">
+      <div class="search-header">
+        <button class="search-back-circle" onclick="goBack()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+        <div class="search-input-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.1"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
+          <input id="searchInput" type="text" placeholder="ابحث عن منتج..." oninput="handleSearchInput()" />
+          <button id="searchClearBtn" class="search-clear-btn hidden" onclick="clearSearch()">×</button>
+        </div>
+        <button class="search-cancel-btn" onclick="goBack()" data-i18n="cancel">إلغاء</button>
+      </div>
+      <div id="searchSuggestions"></div>
+      <div id="searchResultsGrid" class="products-grid hidden"></div>
+    </section>
+
+    <!-- ================= MORE SCREEN ================= -->
+    <section id="screen-more" class="screen no-nav">
+      <header class="sub-header">
+        <button class="circle-back-btn" onclick="goScreen('home')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+        <h1 class="sub-header-title" data-i18n="more">المزيد</h1>
+      </header>
+      <div id="moreBody" class="more-body"></div>
+    </section>
+
+    <!-- ================= CUSTOMER LOGIN SCREEN ================= -->
+    <section id="screen-login" class="screen no-nav">
+      <div class="auth-wrap">
+        <div class="auth-top-close">
+          <button class="search-back-circle" onclick="goScreen('more')" aria-label="إغلاق">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="auth-logo-row">
+          <div style="width:128px;">
+            <svg class="brand-logo-svg" viewBox="0 0 140 76">
+              <text x="70" y="29" text-anchor="middle" font-size="26" font-weight="900" fill="#0B56A4" font-family="Arial, sans-serif">SARSAK</text>
+              <text x="84" y="49" text-anchor="middle" font-size="20" font-weight="900" fill="#18883C" font-family="Arial, sans-serif">MALL</text>
+              <path d="M10 56 Q70 46 130 58" stroke="#0B56A4" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <text x="44" y="71" text-anchor="middle" font-size="14" font-weight="800" fill="#0B56A4">سرسك مول</text>
+            </svg>
+          </div>
+        </div>
+        <h1 class="auth-title" data-i18n="loginOrRegister">تسجيل الدخول أو التسجيل</h1>
+        <div class="form-group">
+          <label class="field-label"><span data-i18n="mobileNumber">رقم الهاتف المحمول</span> <span class="req">*</span></label>
+          <input id="loginPhoneInput" class="text-input phone-focused" type="tel" inputmode="numeric" placeholder="07XXXXXXXX" dir="ltr" style="text-align:right;" />
+        </div>
+        <button class="btn-green" onclick="sendOtp()" data-i18n="continueBtn">استمر</button>
+        <p class="auth-terms">
+          <span data-i18n="termsPrefix">باستمرارك أنت توافق على</span><br />
+          <button onclick="openInfoModal('شروط الخدمة', 'تُطبق شروط الخدمة الخاصة بسوبر ماركت السرسك على جميع الطلبات والتوصيلات داخل المملكة.')">شروط الخدمة</button>
+          <span data-i18n="and">و</span>
+          <button onclick="openInfoModal('سياسة الخصوصية', 'نحترم خصوصيتك. تُحفظ بياناتك محلياً على جهازك فقط لإتمام الطلبات وإدارة حسابك.')">سياسة الخصوصية</button>
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= OTP VERIFICATION SCREEN ================= -->
+    <section id="screen-otp" class="screen no-nav">
+      <div class="auth-wrap">
+        <div class="auth-top-close">
+          <button class="search-back-circle" onclick="goScreen('login')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+        <h1 class="auth-title" style="margin-top:8px;" data-i18n="verifyPhone">التحقق من رقم هاتفك المحمول</h1>
+        <p style="font-size:15px; color:#334155; margin:0 0 10px;" data-i18n="enterCodeSent">أدخل الرمز المرسل إلى رقم هاتفك المحمول</p>
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:6px;">
+          <strong id="otpPhoneDisplay" dir="ltr" style="font-size:15px; color:var(--navy);">+962772979494</strong>
+          <button class="otp-resend-btn" style="color:var(--navy);" onclick="goScreen('login')" data-i18n="change">تغيير</button>
+        </div>
+
+        <div class="otp-boxes">
+          <input class="otp-box" maxlength="1" inputmode="numeric" id="otp0" oninput="onOtpInput(0)" onkeydown="onOtpKey(event,0)" />
+          <input class="otp-box" maxlength="1" inputmode="numeric" id="otp1" oninput="onOtpInput(1)" onkeydown="onOtpKey(event,1)" />
+          <input class="otp-box" maxlength="1" inputmode="numeric" id="otp2" oninput="onOtpInput(2)" onkeydown="onOtpKey(event,2)" />
+          <input class="otp-box" maxlength="1" inputmode="numeric" id="otp3" oninput="onOtpInput(3)" onkeydown="onOtpKey(event,3)" />
+        </div>
+
+        <div id="otpTimerLine" class="otp-timer-line"></div>
+        <div style="margin-top:20px;">
+          <button class="btn-green" onclick="verifyOtp()" data-i18n="verify">تحقق</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROFILE SCREEN ================= -->
+    <section id="screen-profile" class="screen no-nav">
+      <header class="sub-header">
+        <button class="circle-back-btn" onclick="goScreen('more')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+        <h1 class="sub-header-title" data-i18n="basicInfo">المعلومات الأساسية</h1>
+      </header>
+      <div class="profile-form">
+        <div class="form-group">
+          <label class="field-label" data-i18n="firstName">الاسم الاول</label>
+          <input id="profFirst" class="text-input" type="text" placeholder="أدخل اسمك الأول" oninput="markProfileDirty()" />
+        </div>
+        <div class="form-group">
+          <label class="field-label" data-i18n="lastName">الاسم الاخير</label>
+          <input id="profLast" class="text-input" type="text" placeholder="أدخل اسمك الأخير" oninput="markProfileDirty()" />
+        </div>
+        <div class="form-group">
+          <label class="field-label" data-i18n="mobileNumber">رقم الهاتف المحمول</label>
+          <input id="profPhone" class="text-input readonly" type="text" disabled dir="ltr" style="text-align:right;" />
+        </div>
+        <div class="form-group">
+          <label class="field-label" data-i18n="email">البريد الإلكتروني</label>
+          <input id="profEmail" class="text-input" type="email" dir="ltr" style="text-align:right;" oninput="markProfileDirty()" />
+        </div>
+        <div class="form-group">
+          <label class="field-label" data-i18n="dob">تاريخ الميلاد</label>
+          <div class="date-wrap">
+            <span class="date-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </span>
+            <input id="profDob" class="text-input" type="date" oninput="markProfileDirty()" />
+          </div>
+        </div>
+        <div style="margin-top:28px;">
+          <button id="profSaveBtn" class="btn-green" disabled onclick="saveProfile()" data-i18n="save">حفظ</button>
+          <button class="delete-account-btn" onclick="openDeleteAccountConfirm()" data-i18n="deleteAccount">حذف الحساب</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAVORITES SCREEN ================= -->
+    <section id="screen-favorites" class="screen no-nav">
+      <header class="sub-header">
+        <button class="circle-back-btn" onclick="goScreen('more')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+        <h1 class="sub-header-title" data-i18n="favorites">المفضلة</h1>
+      </header>
+      <div id="favoritesContent" style="padding-top:12px;"></div>
+    </section>
+
+    <!-- ================= ADDRESSES SCREEN ================= -->
+    <section id="screen-addresses" class="screen no-nav">
+      <header class="sub-header">
+        <button class="circle-back-btn" onclick="pendingCheckoutTotals ? (pendingCheckoutTotals=null, goScreen('cart')) : goScreen('more')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+        <h1 class="sub-header-title" id="addrScreenTitle" data-i18n="addresses">العناوين</h1>
+      </header>
+      <div style="padding:16px;">
+        <div id="checkoutAddrNotice" class="hidden" style="background:var(--green-soft); color:var(--green); padding:10px 12px; border-radius:12px; font-size:13px; font-weight:700; margin-bottom:12px;">
+          يرجى تعبئة جميع حقول العنوان الإجبارية لإتمام الطلب
+        </div>
+        <div id="addressesList"></div>
+        <div class="list-card">
+          <strong style="display:block; margin-bottom:10px;" id="addrFormHeading" data-i18n="addNewAddress">إضافة عنوان جديد</strong>
+          <label class="field-label">المنطقة / الحي <span class="req">*</span></label>
+          <input id="addrAreaInput" class="text-input" placeholder="مثال: ماركا الجنوبية" style="margin-bottom:8px;" />
+          <label class="field-label">اسم الشارع <span class="req">*</span></label>
+          <input id="addrStreetInput" class="text-input" placeholder="مثال: شارع السلوى" style="margin-bottom:8px;" />
+          <label class="field-label">رقم البناية / الشقة <span class="req">*</span></label>
+          <input id="addrBuildingInput" class="text-input" placeholder="مثال: بناية 12 - طابق 2" style="margin-bottom:8px;" />
+          <label class="field-label">رقم الهاتف للتواصل <span class="req">*</span></label>
+          <input id="addrPhoneInput" class="text-input" dir="ltr" style="text-align:right; margin-bottom:10px;" placeholder="07XXXXXXXX" />
+          <button id="addrSubmitBtn" class="btn-green" onclick="submitAddressForm()" data-i18n="saveAddress">حفظ العنوان</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ORDERS SCREEN ================= -->
+    <!-- ================= CONTACT US SCREEN (YASER MALL MATCH) ================= -->
+    <section id="screen-contact" class="screen no-nav">
+      <header class="sub-header">
+        <button class="circle-back-btn" onclick="goScreen('more')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+        <h1 class="sub-header-title" data-i18n="contactUs">تواصل معنا</h1>
+      </header>
+      <div style="padding:20px 16px;">
+        <h2 style="font-size:20px; font-weight:900; color:var(--navy); margin:0 0 6px;">تواصل معنا</h2>
+        <p style="font-size:13.5px; color:var(--muted); margin:0 0 18px; line-height:1.5;">إذا كانت لديك أي استفسارات، تواصل معنا. سنكون سعداء بمساعدتك.</p>
+
+        <div class="list-card" style="display:flex; align-items:center; justify-content:space-between; border-radius:16px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="color:var(--green); display:inline-flex;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+            </span>
+            <strong dir="ltr" style="font-size:15px; color:var(--navy);">+962 77 297 9494</strong>
+          </div>
+          <a href="tel:+962772979494" style="color:var(--green); font-size:14px; font-weight:800; text-decoration:none;">اتصل بنا</a>
+        </div>
+
+        <div class="list-card" style="display:flex; align-items:center; justify-content:space-between; border-radius:16px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="color:#22c55e; display:inline-flex;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
+            </span>
+            <strong dir="ltr" style="font-size:15px; color:var(--navy);">+962 77 297 9494</strong>
+          </div>
+          <a href="https://wa.me/962772979494" target="_blank" rel="noopener" style="color:var(--green); font-size:14px; font-weight:800; text-decoration:none;">إرسال</a>
+        </div>
+
+        <h3 style="font-size:17px; font-weight:900; color:var(--navy); margin:24px 0 12px;">تابعنا على وسائل التواصل الاجتماعي</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <a href="https://facebook.com" target="_blank" rel="noopener" style="border:1px solid var(--border); background:#fff; border-radius:14px; padding:13px; text-align:center; font-size:14.5px; font-weight:800; color:var(--navy); text-decoration:none; box-shadow:var(--shadow-sm);">فيسبوك</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" style="border:1px solid var(--border); background:#fff; border-radius:14px; padding:13px; text-align:center; font-size:14.5px; font-weight:800; color:var(--navy); text-decoration:none; box-shadow:var(--shadow-sm);">إنستغرام</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ADMIN PIN SETUP / VERIFY SCREEN ================= -->
+    <section id="screen-admin-pin" class="screen no-nav admin-theme">
+      <div class="admin-login-box">
+        <div class="admin-card">
+          <div style="text-align:center; margin-bottom:18px;">
+            <div style="width:60px; height:60px; border-radius:16px; background:rgba(24,136,60,0.2); border:1px solid rgba(34,197,94,0.35); margin:0 auto 12px; display:flex; align-items:center; justify-content:center;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h1 id="adminPinTitle" style="margin:0 0 4px; font-size:20px;">الرقم السري للأدمن</h1>
+            <p id="adminPinSub" style="margin:0; font-size:13px; color:#94a3b8;"></p>
+          </div>
+          <div class="form-group">
+            <label style="display:block; font-size:13px; color:#cbd5e1; margin-bottom:6px;" id="adminPinLabel">كلمة السر</label>
+            <input id="adminPinInput" class="admin-input" type="password" inputmode="numeric" dir="ltr" placeholder="••••" onkeydown="if(event.key==='Enter') submitAdminPin();" />
+          </div>
+          <div id="adminPinConfirmWrap" class="form-group hidden">
+            <label style="display:block; font-size:13px; color:#cbd5e1; margin-bottom:6px;">تأكيد كلمة السر</label>
+            <input id="adminPinConfirmInput" class="admin-input" type="password" inputmode="numeric" dir="ltr" placeholder="••••" onkeydown="if(event.key==='Enter') submitAdminPin();" />
+          </div>
+          <div id="adminPinError" style="color:#f87171; font-size:13px; margin-bottom:10px; min-height:18px;"></div>
+          <button id="adminPinBtn" class="btn-green" onclick="submitAdminPin()">دخول لوحة الإدارة</button>
+          <button onclick="goScreen('home')" style="width:100%; margin-top:12px; border:none; background:transparent; color:#94a3b8; font-size:13.5px; cursor:pointer; padding:8px;">← إلغاء</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-orders" class="screen no-nav">
+      <header class="sub-header">
+        <button class="circle-back-btn" onclick="goScreen('more')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+        <h1 class="sub-header-title" data-i18n="orders">الطلبات</h1>
+      </header>
+      <div id="ordersList" style="padding:16px;"></div>
+    </section>
+
+    <!-- ================= SEPARATE ADMIN LOGIN SCREEN ================= -->
+    <section id="screen-admin-login" class="screen no-nav admin-theme">
+      <div class="admin-login-box">
+        <div class="admin-card">
+          <div style="text-align:center; margin-bottom:18px;">
+            <div style="width:62px; height:62px; border-radius:16px; background:rgba(24,136,60,0.2); border:1px solid rgba(34,197,94,0.35); margin:0 auto 12px; display:flex; align-items:center; justify-content:center;">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h1 style="margin:0 0 4px; font-size:21px;">دخول لوحة الإدارة</h1>
+            <p style="margin:0; font-size:13px; color:#94a3b8;">صفحة منفصلة خاصة بإدارة سوبر ماركت السرسك</p>
+          </div>
+          <div class="form-group">
+            <label style="display:block; font-size:13px; color:#cbd5e1; margin-bottom:6px;">اسم المستخدم</label>
+            <input id="adminUserInput" class="admin-input" type="text" placeholder="admin" dir="ltr" />
+          </div>
+          <div class="form-group">
+            <label style="display:block; font-size:13px; color:#cbd5e1; margin-bottom:6px;">كلمة المرور</label>
+            <input id="adminPassInput" class="admin-input" type="password" placeholder="••••" dir="ltr" onkeydown="if(event.key==='Enter') adminLogin();" />
+          </div>
+          <div id="adminLoginError" style="color:#f87171; font-size:13px; margin-bottom:10px; min-height:18px;"></div>
+          <button class="btn-green" onclick="adminLogin()">تسجيل الدخول للإدارة</button>
+          <button onclick="goScreen('more')" style="width:100%; margin-top:12px; border:none; background:transparent; color:#94a3b8; font-size:13.5px; cursor:pointer; padding:8px;">← العودة لتطبيق الزبائن</button>
+          <p style="text-align:center; font-size:11.5px; color:#64748b; margin:10px 0 0;">البيانات الافتراضية: admin / 1234</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEPARATE ADMIN DASHBOARD SCREEN ================= -->
+    <section id="screen-admin" class="screen no-nav admin-theme">
+      <header class="admin-header">
+        <div>
+          <strong style="font-size:16px; display:block;">إدارة السرسك</strong>
+          <span id="adminHeaderPhone" dir="ltr" style="font-size:11.5px; color:#86efac; display:inline-block;">0772979494</span>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button onclick="openAdminNotifications()" style="position:relative; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.06); color:#fff; border-radius:10px; width:36px; height:34px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer;" aria-label="الإشعارات">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="adminNotifBadge" class="hidden" style="position:absolute; top:-5px; inset-inline-end:-5px; min-width:17px; height:17px; border-radius:999px; background:#dc2626; color:#fff; font-size:10px; font-weight:900; display:inline-flex; align-items:center; justify-content:center; padding:0 4px;">0</span>
+          </button>
+          <button onclick="goScreen('home')" style="border:1px solid rgba(134,239,172,0.4); background:rgba(24,136,60,0.2); color:#86efac; border-radius:10px; padding:7px 11px; font-size:12px; font-weight:700; cursor:pointer;">المتجر</button>
+          <button onclick="adminLogout()" style="border:1px solid rgba(255,255,255,0.2); background:transparent; color:#fff; border-radius:10px; padding:7px 12px; font-size:12px; font-weight:700; cursor:pointer;">خروج</button>
+        </div>
+      </header>
+      <div id="adminTabsBar" class="admin-tabs">
+        <button class="admin-tab active" data-atab="products" onclick="switchAdminTab('products')">الأصناف</button>
+        <button class="admin-tab" data-atab="promos" onclick="switchAdminTab('promos')">الإعلانات</button>
+        <button class="admin-tab" data-atab="orders" onclick="switchAdminTab('orders')">الطلبات</button>
+        <button class="admin-tab" data-atab="sales" onclick="switchAdminTab('sales')">المبيعات</button>
+        <button class="admin-tab" data-atab="settings" onclick="switchAdminTab('settings')">الإعدادات</button>
+        <button class="admin-tab" data-atab="code" onclick="switchAdminTab('code')">الكود</button>
+      </div>
+      <div id="adminBody" class="admin-body"></div>
+    </section>
+
+    <!-- ================= FLOATING CAPSULE BOTTOM NAV ================= -->
+    <div id="bottomNavWrap" class="bottom-nav-wrap">
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-nav="home" onclick="goScreen('home')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span data-i18n="home">الرئيسية</span>
+        </button>
+        <button class="nav-item" data-nav="categories" onclick="goScreen('categories')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span data-i18n="categories">الأقسام</span>
+        </button>
+        <button class="nav-item" data-nav="offers" onclick="goScreen('offers')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 15 15 9"/><circle cx="9.5" cy="9.5" r="0.8" fill="currentColor"/><circle cx="14.5" cy="14.5" r="0.8" fill="currentColor"/></svg>
+          <span data-i18n="offers">العروض</span>
+        </button>
+        <button class="nav-item" data-nav="cart" onclick="goScreen('cart')">
+          <span id="cartNavBadge" class="nav-badge hidden">0</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2l2.2 10.5a1 1 0 0 0 1 .8h9.5a1 1 0 0 0 1-.8L21 7H6"/></svg>
+          <span data-i18n="cart">العربة</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ================= MODALS ================= -->
+    <div id="promoPopupModal" class="modal-backdrop">
+      <div class="modal-card">
+        <button class="modal-close" onclick="closeModal('promoPopupModal')">×</button>
+        <h2 style="font-size:21px; font-weight:900; margin:12px 0 10px; color:var(--navy);" data-i18n="firstLoginTitle">توصيل مجاني لأول طلب!</h2>
+        <p style="font-size:14.5px; color:var(--muted); margin:0 0 22px; line-height:1.6;" data-i18n="firstLoginSub">استمتع بتوصيل مجاني على طلبك الأول من سوبر ماركت السرسك.</p>
+        <button class="btn-green" onclick="closeModal('promoPopupModal')" data-i18n="done">تم</button>
+      </div>
+    </div>
+
+    <div id="qrModal" class="modal-backdrop">
+      <div class="modal-card">
+        <button class="modal-close" onclick="closeModal('qrModal')">×</button>
+        <h2 style="font-size:18px; font-weight:900; margin:6px 0 4px;" data-i18n="shoppingCard">بطاقة التسوق</h2>
+        <p id="qrUserLabel" style="font-size:13.5px; color:var(--muted); margin:0 0 14px;"></p>
+        <div id="qrSvgWrap" style="display:flex; justify-content:center; margin-bottom:12px;"></div>
+        <div style="background:var(--green-soft); color:var(--green); font-weight:800; padding:8px 12px; border-radius:10px; font-size:14px; margin-bottom:16px;" id="qrPointsLabel">رصيد النقاط: 0 نقطة</div>
+        <button class="btn-green" onclick="closeModal('qrModal')" data-i18n="done">تم</button>
+      </div>
+    </div>
+
+    <div id="infoModal" class="modal-backdrop">
+      <div class="modal-card">
+        <button class="modal-close" onclick="closeModal('infoModal')">×</button>
+        <h2 id="infoModalTitle" style="font-size:18px; font-weight:900; margin:8px 0 10px;"></h2>
+        <p id="infoModalBody" style="font-size:14px; color:#475569; line-height:1.65; margin:0 0 20px;"></p>
+        <button class="btn-green" onclick="closeModal('infoModal')" data-i18n="done">تم</button>
+      </div>
+    </div>
+
+    <div id="confirmModal" class="modal-backdrop">
+      <div class="modal-card">
+        <h2 id="confirmTitle" style="font-size:18px; font-weight:900; margin:6px 0 10px;">تأكيد</h2>
+        <p id="confirmBody" style="font-size:14px; color:#475569; line-height:1.6; margin:0 0 18px;"></p>
+        <div style="display:flex; gap:10px;">
+          <button class="btn-green-outline" style="height:44px;" onclick="closeModal('confirmModal')">إلغاء</button>
+          <button id="confirmOkBtn" class="btn-green" style="height:44px; background:var(--red);">تأكيد</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="adminNotifModal" class="modal-backdrop">
+      <div class="modal-card" style="text-align:right; max-height:78vh; display:flex; flex-direction:column;">
+        <button class="modal-close" onclick="closeModal('adminNotifModal')">×</button>
+        <h2 style="font-size:17px; font-weight:900; margin:6px 0 12px; text-align:center;">إشعارات الإدارة</h2>
+        <div id="adminNotifList" style="overflow-y:auto; flex:1; margin-bottom:12px;"></div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-green" style="height:40px; font-size:13.5px;" onclick="markAllAdminNotifsRead()">تمت القراءة</button>
+          <button class="btn-green-outline" style="height:40px; font-size:13.5px;" onclick="clearAdminNotifs()">مسح الكل</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="pwaInstallBanner" class="hidden" style="position:fixed; bottom:calc(84px + var(--safe-bottom)); left:50%; transform:translateX(-50%); width:calc(100% - 28px); max-width:412px; z-index:75; background:#0B1B3B; color:#fff; border-radius:16px; padding:11px 12px; display:flex; align-items:center; gap:10px; box-shadow:0 10px 28px rgba(11,27,59,0.28);">
+      <span style="width:38px; height:38px; border-radius:10px; flex-shrink:0; background:#fff; display:inline-flex; align-items:center; justify-content:center; padding:2px;">
+        <svg viewBox="0 0 100 72" width="34" height="24"><text x="50" y="27" text-anchor="middle" font-size="22" font-weight="900" fill="#0B56A4" font-family="Arial, sans-serif">SARSAK</text><text x="56" y="45" text-anchor="middle" font-size="18" font-weight="900" fill="#18883C" font-family="Arial, sans-serif">MALL</text><path d="M10 53 Q50 43 90 54" stroke="#0B56A4" stroke-width="5" fill="none" stroke-linecap="round"/><text x="34" y="67" text-anchor="middle" font-size="13" font-weight="800" fill="#0B56A4">سرسك مول</text></svg>
+      </span>
+      <div style="flex:1; min-width:0;">
+        <div style="font-size:13px; font-weight:800;">ثبّت تطبيق سرسك مول</div>
+        <div id="pwaBannerSub" style="font-size:11.5px; color:#cbd5e1;">يعمل مباشرةً من الشاشة الرئيسية</div>
+      </div>
+      <button id="pwaInstallBtn" onclick="triggerPwaInstall()" style="border:none; background:#18883C; color:#fff; border-radius:10px; padding:7px 12px; font-size:12px; font-weight:800; cursor:pointer; flex-shrink:0;">تثبيت</button>
+      <button onclick="dismissPwaBanner()" style="border:none; background:transparent; color:#94a3b8; font-size:18px; cursor:pointer; padding:2px 4px;">×</button>
+    </div>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'sarsak_mall_yaser_v2';
+
+    const I18N = {
+      ar: {
+        home: 'الرئيسية', categories: 'الأقسام', offers: 'العروض', cart: 'العربة',
+        featuredOffers: 'عروض مميزة', latestProducts: 'أحدث المنتجات', seeAll: 'عرض الكل',
+        addToCart: 'إضافة إلى العربة', unitPiece: 'قطعة', more: 'المزيد',
+        loginOrRegister: 'تسجيل الدخول أو التسجيل', mobileNumber: 'رقم الهاتف المحمول',
+        continueBtn: 'استمر', termsPrefix: 'باستمرارك أنت توافق على', and: 'و',
+        verifyPhone: 'التحقق من رقم هاتفك المحمول', enterCodeSent: 'أدخل الرمز المرسل إلى رقم هاتفك المحمول',
+        change: 'تغيير', verify: 'تحقق', cancel: 'إلغاء', bestDiscounts: 'أقوى الخصومات',
+        basicInfo: 'المعلومات الأساسية', addresses: 'العناوين', orders: 'الطلبات',
+        favorites: 'المفضلة', manageCards: 'ادارة البطاقات', relatedLinks: 'روابط ذات صلة',
+        contactUs: 'تواصل معنا', privacy: 'سياسة الخصوصية', terms: 'الشروط والإحكام',
+        rateUs: 'قيمنا', logout: 'تسجيل الخروج', adminEntry: 'دخول الإدارة',
+        emptyCartTitle: 'تبحث عن شيء؟', emptyCartSub: 'أضف العناصر المفضلة لديك إلى سلة التسوق',
+        startShopping: 'ابدأ التسوق', firstName: 'الاسم الاول', lastName: 'الاسم الاخير',
+        email: 'البريد الإلكتروني', dob: 'تاريخ الميلاد', save: 'حفظ', deleteAccount: 'حذف الحساب',
+        firstLoginTitle: 'توصيل مجاني لأول طلب!',
+        firstLoginSub: 'استمتع بتوصيل مجاني على طلبك الأول من سوبر ماركت السرسك.',
+        done: 'تم', shoppingCard: 'بطاقة التسوق', showAllResults: 'عرض جميع النتائج',
+        addNewAddress: 'إضافة عنوان جديد', saveAddress: 'حفظ العنوان',
+        checkout: 'تأكيد الطلب', subtotal: 'المجموع الفرعي', delivery: 'التوصيل', total: 'الإجمالي',
+        freeDelivery: 'مجاني (عرض أول طلب)'
+      },
+      en: {
+        home: 'Home', categories: 'Categories', offers: 'Offers', cart: 'Cart',
+        featuredOffers: 'Featured Offers', latestProducts: 'Latest Products', seeAll: 'See All',
+        addToCart: 'Add to Cart', unitPiece: 'pc', more: 'More',
+        loginOrRegister: 'Login or Register', mobileNumber: 'Mobile Number',
+        continueBtn: 'Continue', termsPrefix: 'By continuing you agree to', and: 'and',
+        verifyPhone: 'Verify Your Mobile Number', enterCodeSent: 'Enter the code sent to your mobile number',
+        change: 'Change', verify: 'Verify', cancel: 'Cancel', bestDiscounts: 'Top Discounts',
+        basicInfo: 'Basic Information', addresses: 'Addresses', orders: 'Orders',
+        favorites: 'Favorites', manageCards: 'Manage Cards', relatedLinks: 'Related Links',
+        contactUs: 'Contact Us', privacy: 'Privacy Policy', terms: 'Terms & Conditions',
+        rateUs: 'Rate Us', logout: 'Log Out', adminEntry: 'Admin Login',
+        emptyCartTitle: 'Looking for something?', emptyCartSub: 'Add your favorite items to the shopping cart',
+        startShopping: 'Start Shopping', firstName: 'First Name', lastName: 'Last Name',
+        email: 'Email', dob: 'Date of Birth', save: 'Save', deleteAccount: 'Delete Account',
+        firstLoginTitle: 'Free Delivery on First Order!',
+        firstLoginSub: 'Enjoy free delivery on your first order from Sarsak Supermarket.',
+        done: 'Done', shoppingCard: 'Shopping Card', showAllResults: 'Show all results',
+        addNewAddress: 'Add New Address', saveAddress: 'Save Address',
+        checkout: 'Place Order', subtotal: 'Subtotal', delivery: 'Delivery', total: 'Total',
+        freeDelivery: 'Free (First Order)'
+      }
+    };
+
+    const DEFAULT_DATA = {
+      lang: 'ar',
+      settings: {
+        storeName: 'سوبر ماركت السرسك',
+        currency: 'د.أ.',
+        deliveryFee: 1.5,
+        pointsPerJod: 10,
+        adminPhone: '0772979494',
+        adminUser: 'admin',
+        adminPass: '1234',
+        adminPin: '',
+        categoryImages: {},
+        admins: [],
+        categories: ['بسكويت وحلويات', 'مشروبات وألبان', 'منظفات', 'مجمدات', 'مواد تموينية', 'عناية شخصية']
+      },
+      promos: [
+        { id: 'pr1', badge: 'اطلب بقيمة 5 دنانير من المنظفات', title: 'واحصل على', sub: 'توصيل مجاني', bg: 'linear-gradient(125deg, #0d5ea8 0%, #1d8a48 65%, #b5d96c 100%)', emoji: '🧴' },
+        { id: 'pr2', badge: 'عروض نهاية الأسبوع', title: 'خصومات لغاية 35%', sub: 'لفترة محدودة', bg: 'linear-gradient(125deg, #15803d 0%, #22c55e 100%)', emoji: '🛒' },
+        { id: 'pr3', badge: 'سوبر ماركت السرسك', title: 'كل احتياجات البيت', sub: 'توصيل سريع', bg: 'linear-gradient(125deg, #0b1b3b 0%, #1e3a8a 100%)', emoji: '🥦' },
+        { id: 'pr4', badge: 'اجمع النقاط', title: 'بطاقة ولاء السرسك', sub: 'مع كل طلب', bg: 'linear-gradient(125deg, #0f766e 0%, #14b8a6 100%)', emoji: '🎁' }
+      ],
+      products: [
+        { id: 'p1', name: 'أعواد بسكويت ميجي يان يان بنكهة الفانيليا 50جم', category: 'بسكويت وحلويات', price: 0.99, oldPrice: 1.25, wholesalePrice: 0.72, discountPct: 21, emoji: '🥤', tint: '#eff6ff', featured: true, latest: false, image: '' },
+        { id: 'p2', name: 'ميجي يان يان بسكويت دبل كريم 44 جم', category: 'بسكويت وحلويات', price: 0.99, oldPrice: 1.25, wholesalePrice: 0.72, discountPct: 21, emoji: '🍓', tint: '#fff1f2', featured: true, latest: false, image: '' },
+        { id: 'p3', name: 'دانكا بطاطا مجمدة 1 كغم', category: 'مجمدات', price: 1.65, oldPrice: 2.10, wholesalePrice: 1.25, discountPct: 21, emoji: '🍟', tint: '#fef9c3', featured: true, latest: true, image: '' },
+        { id: 'p4', name: 'دانكا بطاطا مجمدة 2.5 كجم', category: 'مجمدات', price: 3.45, oldPrice: 4.25, wholesalePrice: 2.70, discountPct: 19, emoji: '🥔', tint: '#fef3c7', featured: false, latest: true, image: '' },
+        { id: 'p5', name: 'امريكانا بطاطا كرنكل 2.5 كغم', category: 'مجمدات', price: 3.80, oldPrice: 4.50, wholesalePrice: 3.00, discountPct: 16, emoji: '🍟', tint: '#ffedd5', featured: false, latest: true, image: '' },
+        { id: 'p6', name: 'نبيل بطاطا 900 غم', category: 'مجمدات', price: 1.49, oldPrice: 1.85, wholesalePrice: 1.15, discountPct: 19, emoji: '🧺', tint: '#f0fdf4', featured: false, latest: true, image: '' },
+        { id: 'p7', name: 'سائل غسيل الملابس ايفو كلين 3 لتر', category: 'منظفات', price: 4.80, oldPrice: 5.50, wholesalePrice: 3.70, discountPct: 13, emoji: '🧴', tint: '#ecfeff', featured: true, latest: false, image: '' },
+        { id: 'p8', name: 'شيبس سبودس كرافت كوكد', category: 'بسكويت وحلويات', price: 1.10, oldPrice: 1.35, wholesalePrice: 0.80, discountPct: 19, emoji: '🥔', tint: '#f5f3ff', featured: false, latest: true, image: '' },
+        { id: 'p9', name: 'لوشن عناية بالبشرة جلوتا فيتامين', category: 'عناية شخصية', price: 2.95, oldPrice: 3.60, wholesalePrice: 2.15, discountPct: 18, emoji: '🧴', tint: '#fdf2f8', featured: false, latest: true, image: '' },
+        { id: 'p10', name: 'حليب كامل الدسم 800 غم', category: 'مشروبات وألبان', price: 4.80, oldPrice: 5.15, wholesalePrice: 4.05, discountPct: 7, emoji: '🥛', tint: '#f0f9ff', featured: true, latest: false, image: '' }
+      ],
+      cart: {},
+      favorites: [],
+      user: null,
+      addresses: [],
+      orders: [],
+      userProfiles: {},
+      adminNotifications: [],
+      seenPromoPhones: [],
+      adminLoggedIn: false,
+      activeAdmin: null
+    };
+
+    let state = loadState();
+    let currentScreen = 'home';
+    let lastScreen = 'home';
+    let selectedCategory = 'ALL';
+    let pendingPhone = '';
+    let generatedOtp = '';
+    let otpTimerId = null;
+    let otpRemaining = 0;
+    let adminTab = 'products';
+    let editingProductId = null;
+    let tempProductImage = '';
+    let confirmCallback = null;
+    let afterLoginScreen = '';
+    let pendingCheckoutTotals = null;
+    let tempPromoImage = '';
+    let highlightedOrderId = '';
+    let pendingAdminAuth = null;
+    let tempCatImage = '';
+    let salesFromDate = '';
+    let salesToDate = '';
+    const ALL_PERMS = [
+      { key: 'products', label: 'الأصناف' },
+      { key: 'promos', label: 'الإعلانات' },
+      { key: 'orders', label: 'الطلبات' },
+      { key: 'sales', label: 'المبيعات' },
+      { key: 'settings', label: 'الإعدادات' },
+      { key: 'code', label: 'الكود' }
+    ];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        const parsed = JSON.parse(raw);
+        const base = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        const mergedSettings = {
+          ...base.settings,
+          ...(parsed.settings || {}),
+          categoryImages: { ...(base.settings.categoryImages || {}), ...((parsed.settings && parsed.settings.categoryImages) || {}) },
+          admins: Array.isArray(parsed.settings && parsed.settings.admins) ? parsed.settings.admins : [],
+          categories: Array.isArray(parsed.settings && parsed.settings.categories) ? parsed.settings.categories : base.settings.categories
+        };
+        return {
+          ...base,
+          ...parsed,
+          settings: mergedSettings,
+          products: Array.isArray(parsed.products) ? parsed.products : base.products,
+          promos: Array.isArray(parsed.promos) ? parsed.promos : base.promos,
+          orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+          favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
+          addresses: Array.isArray(parsed.addresses) ? parsed.addresses : [],
+          adminNotifications: Array.isArray(parsed.adminNotifications) ? parsed.adminNotifications : [],
+          seenPromoPhones: Array.isArray(parsed.seenPromoPhones) ? parsed.seenPromoPhones : [],
+          userProfiles: (parsed.userProfiles && typeof parsed.userProfiles === 'object') ? parsed.userProfiles : {}
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+    }
+
+    function saveState() {
+      try {
+        if (state && state.user && state.user.phone) {
+          if (!state.userProfiles) state.userProfiles = {};
+          state.userProfiles[state.user.phone] = {
+            user: { ...state.user },
+            cart: { ...(state.cart || {}) },
+            favorites: Array.isArray(state.favorites) ? [...state.favorites] : [],
+            addresses: Array.isArray(state.addresses) ? [...state.addresses] : []
+          };
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
+      } catch (e) {
+        showToast('مساحة التخزين ممتلئة — احفظ نسخة احتياطية أو صغّر الصور');
+        return false;
+      }
+    }
+
+    function exportBackupJson() {
+      try {
+        saveState();
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'sarsak_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('تم تحميل النسخة الاحتياطية');
+      } catch (e) {
+        showToast('تعذّر تصدير النسخة الاحتياطية');
+      }
+    }
+
+    function importBackupJson(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.products)) {
+            showToast('ملف النسخة الاحتياطية غير صالح');
+            return;
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+          state = loadState();
+          renderAll();
+          if (currentScreen === 'admin') renderAdmin();
+          showToast('تمت استعادة جميع البيانات بنجاح');
+        } catch (err) {
+          showToast('تعذّر قراءة ملف النسخة الاحتياطية');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ar[key] || key;
+    }
+
+    function normalizeDigits(str) {
+      return String(str || '')
+        .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+        .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0));
+    }
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function fmtPrice(num) {
+      const n = Number(num || 0);
+      return state.lang === 'ar' ? n.toFixed(2).replace('.', ',') : n.toFixed(2);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function applyLang() {
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      document.getElementById('searchInput').placeholder = state.lang === 'ar' ? 'ابحث عن منتج...' : 'Search products...';
+    }
+
+    function setLang(lang) {
+      state.lang = lang;
+      saveState();
+      applyLang();
+      renderAll();
+    }
+
+    function goScreen(name) {
+      // تفعيل رقم الهاتف لأول مرة فقط عند دخول السلة
+      if (name === 'cart' && !state.user) {
+        afterLoginScreen = 'cart';
+        showToast(state.lang === 'ar' ? 'يرجى تفعيل رقم هاتفك أولاً للدخول إلى السلة' : 'Please verify your phone first to access cart');
+        name = 'login';
+      }
+      if (name !== currentScreen) lastScreen = currentScreen;
+      currentScreen = name;
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('screen-' + name);
+      if (target) target.classList.add('active');
+      if (name !== 'otp') { hideSimulatedSms(); }
+
+      const showNav = ['home', 'categories', 'offers', 'cart'].includes(name);
+      document.getElementById('bottomNavWrap').style.display = showNav ? 'block' : 'none';
+      document.querySelectorAll('.nav-item').forEach(b => {
+        b.classList.toggle('active', b.dataset.nav === name);
+      });
+
+      if (name === 'more') renderMore();
+      if (name === 'cart') renderCart();
+      if (name === 'categories') renderCategories();
+      if (name === 'offers') renderOffers();
+      if (name === 'favorites') renderFavorites();
+      if (name === 'addresses') renderAddresses();
+      if (name === 'orders') renderOrders();
+      if (name === 'profile') fillProfileForm();
+      if (name === 'admin') renderAdmin();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function goBack() {
+      if (['home', 'categories', 'offers', 'cart'].includes(lastScreen)) {
+        goScreen(lastScreen);
+      } else {
+        goScreen('home');
+      }
+    }
+
+    /* ===== HERO SLIDER ===== */
+    function renderHero() {
+      const track = document.getElementById('heroTrack');
+      const dots = document.getElementById('heroDots');
+      track.innerHTML = state.promos.map(p => p.image ? `
+        <div class="hero-slide" style="padding:0; background:#fff;">
+          <img src="${p.image}" alt="${esc(p.title)}" style="width:100%; height:100%; object-fit:cover; display:block;" />
+        </div>
+      ` : `
+        <div class="hero-slide" style="background:${esc(p.bg)};">
+          <div class="hero-slide-content">
+            <span class="hero-badge">${esc(p.badge)}</span>
+            <div class="hero-title">${esc(p.title)}</div>
+            <span class="hero-sub">${esc(p.sub)}</span>
+          </div>
+          <div class="hero-art"><span style="font-size:56px;">${esc(p.emoji || '🛍️')}</span></div>
+        </div>
+      `).join('');
+      dots.innerHTML = state.promos.map((_, i) => `<button class="hero-dot ${i === 0 ? 'active' : ''}" onclick="scrollHero(${i})"></button>`).join('');
+      track.onscroll = () => {
+        const w = track.clientWidth || 1;
+        const idx = Math.round(Math.abs(track.scrollLeft) / w);
+        dots.querySelectorAll('.hero-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+      };
+    }
+
+    function scrollHero(idx) {
+      const track = document.getElementById('heroTrack');
+      const dir = document.documentElement.dir === 'rtl' ? -1 : 1;
+      track.scrollTo({ left: dir * idx * track.clientWidth, behavior: 'smooth' });
+    }
+
+    /* ===== PRODUCT CARD ===== */
+    function productCardHtml(p) {
+      const hasDiscount = (Number(p.discountPct) > 0) || (Number(p.oldPrice) > Number(p.price));
+      const pct = Number(p.discountPct) > 0
+        ? Math.round(Number(p.discountPct))
+        : (hasDiscount ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0);
+      const qty = state.cart[p.id] || 0;
+      const isFav = state.favorites.includes(p.id);
+      const heartSvg = isFav
+        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9.5-8.5C.6 9.5 2.4 5.5 6.3 5c2.2-.3 4.2.9 5.7 2.8C13.5 5.9 15.5 4.7 17.7 5c3.9.5 5.7 4.5 3.8 7.5C19 16.5 12 21 12 21z"/></svg>'
+        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-8.5C.6 9.5 2.4 5.5 6.3 5c2.2-.3 4.2.9 5.7 2.8C13.5 5.9 15.5 4.7 17.7 5c3.9.5 5.7 4.5 3.8 7.5C19 16.5 12 21 12 21z"/></svg>';
+
+      return `
+        <article class="product-card">
+          <div class="product-img-wrap">
+            ${hasDiscount ? `<span class="discount-badge">${pct}%</span>` : ''}
+            <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav('${esc(p.id)}')" aria-label="مفضلة">${heartSvg}</button>
+            ${p.image
+              ? `<img src="${p.image}" alt="${esc(p.name)}" />`
+              : `<div class="product-emoji-art" style="background:${esc(p.tint || '#f5f6f8')};">${esc(p.emoji || '🛒')}</div>`}
+          </div>
+          <div>
+            <h3 class="product-name">${esc(p.name)}</h3>
+            <div class="price-row">
+              <span class="price-now ${hasDiscount ? '' : 'regular'}">${fmtPrice(p.price)}</span>
+              ${hasDiscount ? `<span class="price-old">${fmtPrice(p.oldPrice)}</span>` : ''}
+            </div>
+            <div class="price-unit">${esc(state.settings.currency)} / ${t('unitPiece')}</div>
+            ${qty > 0
+              ? `<div class="qty-stepper">
+                   <button onclick="changeQty('${esc(p.id)}', 1)">+</button>
+                   <span>${qty}</span>
+                   <button onclick="changeQty('${esc(p.id)}', -1)">−</button>
+                 </div>`
+              : `<button class="add-cart-btn" onclick="changeQty('${esc(p.id)}', 1)">${t('addToCart')}</button>`}
+          </div>
+        </article>
+      `;
+    }
+
+    function changeQty(id, delta) {
+      const next = (state.cart[id] || 0) + delta;
+      if (next <= 0) delete state.cart[id];
+      else state.cart[id] = next;
+      saveState();
+      updateCartBadge();
+      renderCurrentProducts();
+      if (currentScreen === 'cart') renderCart();
+      if (delta > 0 && next === 1) showToast(state.lang === 'ar' ? 'تمت الإضافة إلى العربة' : 'Added to cart');
+    }
+
+    function toggleFav(id) {
+      const idx = state.favorites.indexOf(id);
+      if (idx >= 0) state.favorites.splice(idx, 1);
+      else state.favorites.push(id);
+      saveState();
+      renderCurrentProducts();
+      if (currentScreen === 'favorites') renderFavorites();
+    }
+
+    function updateCartBadge() {
+      const total = Object.values(state.cart).reduce((a, b) => a + b, 0);
+      const badge = document.getElementById('cartNavBadge');
+      badge.textContent = total;
+      badge.classList.toggle('hidden', total === 0);
+    }
+
+
+    function updateHomeUserChip() {
+      const chip = document.getElementById('homeUserChip');
+      const txt = document.getElementById('homeUserChipText');
+      if (!chip || !txt) return;
+      if (!state.user) {
+        chip.classList.add('hidden');
+        return;
+      }
+      const fullName = [state.user.firstName, state.user.lastName].filter(Boolean).join(' ').trim();
+      txt.textContent = fullName || state.user.shortPhone || state.user.phone || '';
+      chip.classList.remove('hidden');
+    }
+
+    function renderHome() {
+      updateHomeUserChip();
+      renderHero();
+      const featured = state.products.filter(p => p.featured || Number(p.oldPrice) > Number(p.price));
+      document.getElementById('featuredRow').innerHTML = featured.map(productCardHtml).join('');
+      const latest = state.products.slice().reverse().slice(0, 6);
+      document.getElementById('latestGrid').innerHTML = latest.map(productCardHtml).join('');
+    }
+
+    function renderCategories() {
+      const icons = ['🍪', '🥛', '🧴', '🍟', '🌾', '✨', '🥦', '🥩'];
+      const cats = state.settings.categories;
+      document.getElementById('catGrid').innerHTML = `
+        <button class="cat-tile ${selectedCategory === 'ALL' ? 'active' : ''}" onclick="selectCategory('ALL')">
+          <div class="cat-icon">🛍️</div>
+          <div><div class="cat-name">${state.lang === 'ar' ? 'الكل' : 'All'}</div><div class="cat-count">${state.products.length}</div></div>
+        </button>
+        ${cats.map((c, i) => `
+          <button class="cat-tile ${selectedCategory === c ? 'active' : ''}" onclick="selectCategory('${esc(c)}')">
+            <div class="cat-icon" style="overflow:hidden;">${(state.settings.categoryImages && state.settings.categoryImages[c]) ? `<img src="${state.settings.categoryImages[c]}" style="width:100%;height:100%;object-fit:cover;">` : icons[i % icons.length]}</div>
+            <div><div class="cat-name">${esc(c)}</div><div class="cat-count">${state.products.filter(p => p.category === c).length}</div></div>
+          </button>
+        `).join('')}
+      `;
+      const list = selectedCategory === 'ALL' ? state.products : state.products.filter(p => p.category === selectedCategory);
+      document.getElementById('catProductsTitle').textContent = selectedCategory === 'ALL' ? (state.lang === 'ar' ? 'جميع الأصناف' : 'All Products') : selectedCategory;
+      document.getElementById('catProductsGrid').innerHTML = list.map(productCardHtml).join('');
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategories();
+    }
+
+    function renderOffers() {
+      const list = state.products.filter(p => Number(p.oldPrice) > Number(p.price));
+      document.getElementById('offersGrid').innerHTML = list.map(productCardHtml).join('');
+    }
+
+    function renderCurrentProducts() {
+      if (currentScreen === 'home') renderHome();
+      else if (currentScreen === 'categories') renderCategories();
+      else if (currentScreen === 'offers') renderOffers();
+      else if (currentScreen === 'search') showSearchResultsGrid(document.getElementById('searchInput').value);
+      else if (currentScreen === 'favorites') renderFavorites();
+    }
+
+    /* ===== SEARCH ===== */
+    function openSearch() {
+      goScreen('search');
+      setTimeout(() => document.getElementById('searchInput').focus(), 80);
+      handleSearchInput();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      handleSearchInput();
+      document.getElementById('searchInput').focus();
+    }
+
+    function handleSearchInput() {
+      const q = document.getElementById('searchInput').value.trim();
+      document.getElementById('searchClearBtn').classList.toggle('hidden', !q);
+      const sugWrap = document.getElementById('searchSuggestions');
+      const grid = document.getElementById('searchResultsGrid');
+      grid.classList.add('hidden');
+      sugWrap.classList.remove('hidden');
+
+      const matches = q
+        ? state.products.filter(p => p.name.toLowerCase().includes(q.toLowerCase()) || p.category.toLowerCase().includes(q.toLowerCase()))
+        : state.products.slice(0, 6);
+
+      if (!matches.length) {
+        sugWrap.innerHTML = `<div style="text-align:center; padding:42px 20px; color:var(--muted);">لا توجد نتائج مطابقة</div>`;
+        return;
+      }
+
+      sugWrap.innerHTML = matches.slice(0, 7).map(p => `
+        <button class="suggestion-row" onclick="pickSuggestion('${esc(p.name)}')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
+          <span>${esc(p.name)}</span>
+        </button>
+      `).join('') + `
+        <button class="show-all-results-row" onclick="showSearchResultsGrid('${esc(q)}')">
+          <span>${t('showAllResults')}</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg>
+        </button>
+      `;
+    }
+
+    function pickSuggestion(name) {
+      document.getElementById('searchInput').value = name;
+      showSearchResultsGrid(name);
+    }
+
+    function showSearchResultsGrid(q) {
+      const term = String(q || '').trim().toLowerCase();
+      const matches = term
+        ? state.products.filter(p => p.name.toLowerCase().includes(term) || p.category.toLowerCase().includes(term))
+        : state.products;
+      document.getElementById('searchSuggestions').classList.add('hidden');
+      const grid = document.getElementById('searchResultsGrid');
+      grid.classList.remove('hidden');
+      grid.innerHTML = matches.map(productCardHtml).join('');
+    }
+
+    /* ===== CART ===== */
+    function cartHistoryHtml() {
+      const myOrders = state.user ? state.orders.filter(o => o.phone === state.user.phone) : [];
+      if (!myOrders.length) return '';
+      const statusColor = st => st === 'تم التسليم' ? '#15803d' : (st === 'خرج للتوصيل' ? '#0B56A4' : '#b45309');
+      const statusBg = st => st === 'تم التسليم' ? '#dcfce7' : (st === 'خرج للتوصيل' ? '#dbeafe' : '#fef3c7');
+      return `
+        <div style="padding:10px 16px 26px;">
+          <h3 style="font-size:15.5px; font-weight:900; color:var(--navy); margin:8px 0 10px;">المشتريات السابقة</h3>
+          ${myOrders.map(o => `
+            <div class="list-card" style="padding:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                <strong style="font-size:13.5px;">طلب #${esc(o.id)}</strong>
+                <span style="background:${statusBg(o.status)}; color:${statusColor(o.status)}; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px;">${esc(o.status)}</span>
+              </div>
+              <div style="font-size:12px; color:var(--muted); margin-bottom:5px;">تاريخ الشراء: ${esc(o.date)} • ${o.items.length} أصناف</div>
+              <div style="font-size:12px; color:#334155; margin-bottom:5px;">${o.items.map(it => `${esc(it.name)} (×${it.qty})`).join('، ')}</div>
+              <div style="font-size:13.5px; font-weight:900; color:var(--navy);">الإجمالي: ${fmtPrice(o.total)} ${esc(state.settings.currency)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderCart() {
+      const wrap = document.getElementById('cartContent');
+      const entries = Object.entries(state.cart).filter(([, q]) => q > 0);
+      if (!entries.length) {
+        wrap.innerHTML = `
+          <div class="empty-state">
+            <svg width="190" height="180" viewBox="0 0 200 180">
+              <path d="M98 18c40-6 78 24 80 68 2 46-32 76-78 78-46 2-82-22-82-62 0-34 26-48 48-56 12-5 18-25 32-28z" fill="#e6f2ea"/>
+              <rect x="64" y="20" width="72" height="136" rx="14" fill="#0B1B3B"/>
+              <rect x="67" y="23" width="66" height="130" rx="11" fill="#ffffff"/>
+              <rect x="86" y="25" width="28" height="5" rx="2.5" fill="#0B1B3B"/>
+              <rect x="74" y="42" width="52" height="22" rx="4" fill="#f5f7fa" stroke="#e5e8ee"/>
+              <rect x="114" y="47" width="8" height="4" rx="1" fill="#94a3b8"/>
+              <rect x="78" y="47" width="14" height="3" rx="1.5" fill="#cbd5e1"/>
+              <rect x="78" y="54" width="22" height="2.5" rx="1" fill="#18883C"/>
+              <rect x="74" y="70" width="52" height="22" rx="4" fill="#f5f7fa" stroke="#e5e8ee"/>
+              <rect x="114" y="75" width="8" height="4" rx="1" fill="#94a3b8"/>
+              <rect x="78" y="75" width="16" height="3" rx="1.5" fill="#cbd5e1"/>
+              <rect x="78" y="82" width="20" height="2.5" rx="1" fill="#18883C"/>
+              <rect x="74" y="102" width="52" height="22" rx="4" fill="#f8fafc" stroke="#eef1f4"/>
+              <rect x="78" y="114" width="18" height="2.5" rx="1" fill="#86efac"/>
+              <rect x="88" y="146" width="24" height="3" rx="1.5" fill="#0B1B3B"/>
+            </svg>
+            <h2 class="empty-title">${t('emptyCartTitle')}</h2>
+            <p class="empty-sub">${t('emptyCartSub')}</p>
+            <button class="empty-cta" onclick="goScreen('home')">${t('startShopping')}</button>
+          </div>
+          ${cartHistoryHtml()}
+        `;
+        return;
+      }
+
+      let subtotal = 0;
+      const itemsHtml = entries.map(([id, qty]) => {
+        const p = state.products.find(x => x.id === id);
+        if (!p) return '';
+        subtotal += Number(p.price) * qty;
+        return `
+          <div class="cart-item">
+            <div class="cart-item-img">${p.image ? `<img src="${p.image}" alt="">` : esc(p.emoji || '🛒')}</div>
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:13.5px; font-weight:700; color:var(--navy); margin-bottom:4px;">${esc(p.name)}</div>
+              <div style="font-size:14px; font-weight:900; color:var(--red); margin-bottom:8px;">${fmtPrice(p.price)} ${esc(state.settings.currency)}</div>
+              <div class="qty-stepper" style="width:120px; height:32px;">
+                <button style="width:26px;height:26px;" onclick="changeQty('${esc(p.id)}', 1)">+</button>
+                <span>${qty}</span>
+                <button style="width:26px;height:26px;" onclick="changeQty('${esc(p.id)}', -1)">−</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const freeDel = Boolean(state.user && state.user.freeDeliveryAvailable);
+      const delivery = freeDel ? 0 : Number(state.settings.deliveryFee || 0);
+      const total = subtotal + delivery;
+
+      wrap.innerHTML = `
+        <div style="padding:14px 16px;">
+          ${itemsHtml}
+          <div class="summary-card">
+            <div class="summary-row"><span>${t('subtotal')}</span><strong>${fmtPrice(subtotal)} ${esc(state.settings.currency)}</strong></div>
+            <div class="summary-row"><span>${t('delivery')}</span><strong style="color:${freeDel ? 'var(--green)' : 'inherit'};">${freeDel ? t('freeDelivery') : fmtPrice(delivery) + ' ' + esc(state.settings.currency)}</strong></div>
+            <div class="summary-row total"><span>${t('total')}</span><span>${fmtPrice(total)} ${esc(state.settings.currency)}</span></div>
+          </div>
+          <button class="btn-green" onclick="openCheckoutAddress(${subtotal}, ${delivery}, ${total})">${t('checkout')}</button>
+        </div>
+        ${cartHistoryHtml()}
+      `;
+    }
+
+    function placeOrder(subtotal, delivery, total, addressStr) {
+      const items = Object.entries(state.cart).map(([id, qty]) => {
+        const p = state.products.find(x => x.id === id);
+        return p ? { id: p.id, name: p.name, qty, price: Number(p.price || 0), wholesalePrice: Number(p.wholesalePrice || 0) } : null;
+      }).filter(Boolean);
+      const earned = Math.floor(total * Number(state.settings.pointsPerJod || 10));
+      const nowIso = new Date().toISOString().slice(0, 10);
+      const order = {
+        id: 'SM-' + Math.floor(1000 + Math.random() * 9000),
+        date: new Date().toLocaleDateString('ar-JO'),
+        isoDate: nowIso,
+        items, subtotal, delivery, total, earned,
+        status: 'قيد التجهيز',
+        address: addressStr || '',
+        phone: state.user ? state.user.phone : 'زائر'
+      };
+      persistCurrentUserProfile();
+      state.orders.unshift(order);
+      if (state.user) {
+        state.user.points = (state.user.points || 0) + earned;
+        state.user.freeDeliveryAvailable = false;
+      }
+      pushAdminNotification('order', `طلب جديد #${order.id}`, `طلب من ${order.phone} بقيمة ${fmtPrice(total)} ${state.settings.currency} (${items.length} أصناف)`, { orderId: order.id, phone: order.phone });
+      state.cart = {};
+      persistCurrentUserProfile();
+      saveState();
+      renderAll();
+      showToast(`تم تأكيد طلبك #${order.id}`);
+      goScreen('cart');
+    }
+
+    /* ===== MORE SCREEN ===== */
+    function renderMore() {
+      const logged = Boolean(state.user);
+      const chevron = '<span class="menu-chevron"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></span>';
+      document.getElementById('moreBody').innerHTML = `
+        ${!logged ? `<button class="btn-green-outline" onclick="goScreen('login')">${state.lang === 'ar' ? 'تسجيل الدخول/التسجيل' : 'Login / Register'}</button>` : ''}
+        <div class="lang-toggle">
+          <button class="lang-btn ${state.lang === 'ar' ? 'active' : ''}" onclick="setLang('ar')">العربية</button>
+          <button class="lang-btn ${state.lang === 'en' ? 'active' : ''}" onclick="setLang('en')">English</button>
+        </div>
+
+        ${logged ? `
+          <button class="menu-row" onclick="goScreen('profile')">
+            <span class="menu-row-right">
+              <span class="menu-row-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9.5" r="3"/><path d="M6.5 18.5c1.5-2.5 3.3-3.5 5.5-3.5s4 1 5.5 3.5"/></svg></span>
+              <span>${t('basicInfo')}</span>
+            </span>${chevron}
+          </button>` : ''}
+
+        <button class="menu-row" onclick="goScreen('addresses')">
+          <span class="menu-row-right">
+            <span class="menu-row-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span>
+            <span>${t('addresses')}</span>
+          </span>${chevron}
+        </button>
+
+        <button class="menu-row" onclick="goScreen('orders')">
+          <span class="menu-row-right">
+            <span class="menu-row-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg></span>
+            <span>${t('orders')}</span>
+          </span>${chevron}
+        </button>
+
+        <button class="menu-row" onclick="goScreen('favorites')">
+          <span class="menu-row-right">
+            <span class="menu-row-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-4.5-9.5-8.5C.6 9.5 2.4 5.5 6.3 5c2.2-.3 4.2.9 5.7 2.8C13.5 5.9 15.5 4.7 17.7 5c3.9.5 5.7 4.5 3.8 7.5C19 16.5 12 21 12 21z"/></svg></span>
+            <span>${t('favorites')}</span>
+          </span>${chevron}
+        </button>
+
+        <button class="menu-row" onclick="openQrModal()">
+          <span class="menu-row-right">
+            <span class="menu-row-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
+            <span>${t('manageCards')}</span>
+          </span>${chevron}
+        </button>
+
+        <div class="menu-section-bar">${t('relatedLinks')}</div>
+
+        <button class="menu-row" onclick="goScreen('contact')">
+          <span class="menu-row-right">
+            <span class="menu-row-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="13" width="4" height="6" rx="1"/><rect x="18" y="13" width="4" height="6" rx="1"/></svg></span>
+            <span>${t('contactUs')}</span>
+          </span>${chevron}
+        </button>
+
+        <button class="menu-row" onclick="openInfoModal('${t('privacy')}', 'تُحفظ بياناتك وطلباتك محلياً على جهازك فقط ولا تتم مشاركتها مع أي طرف خارجي.')">
+          <span class="menu-row-right">
+            <span class="menu-row-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span>${t('privacy')}</span>
+          </span>${chevron}
+        </button>
+
+        <button class="menu-row" onclick="openInfoModal('${t('terms')}', 'الأسعار شاملة الضريبة وقابلة للتحديث حسب العروض اليومية داخل سوبر ماركت السرسك.')">
+          <span class="menu-row-right">
+            <span class="menu-row-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
+            <span>${t('terms')}</span>
+          </span>${chevron}
+        </button>
+
+        <button class="menu-row" onclick="showToast('شكراً لتقييمك سوبر ماركت السرسك ⭐')">
+          <span class="menu-row-right">
+            <span class="menu-row-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span>
+            <span>${t('rateUs')}</span>
+          </span>${chevron}
+        </button>
+
+        ${logged ? `
+          <button class="menu-row" onclick="customerLogout()">
+            <span class="menu-row-right">
+              <span class="menu-row-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span>
+              <span>${t('logout')}</span>
+            </span>${chevron}
+          </button>` : ''}
+
+        ${state.adminLoggedIn ? `
+          <button class="menu-row" style="margin-top:8px; border-bottom:none;" onclick="goScreen('admin')">
+            <span class="menu-row-right">
+              <span class="menu-row-icon" style="color:var(--green);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+              <span style="color:var(--green); font-weight:800;">لوحة تحكم الإدارة</span>
+            </span>${chevron}
+          </button>` : ''}
+      `;
+    }
+
+    /* ===== CUSTOMER AUTH & SIMULATED SMS OTP ===== */
+    function sendOtp() {
+      const raw = normalizeDigits(document.getElementById('loginPhoneInput').value).replace(/\D/g, '');
+      if (raw.length < 9) {
+        showToast('أدخل رقم هاتف صحيح');
+        return;
+      }
+      const short = raw.startsWith('962') ? raw.slice(3) : raw.replace(/^0+/, '');
+      pendingPhone = '+962' + short;
+      generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
+      document.getElementById('otpPhoneDisplay').textContent = pendingPhone;
+      [0,1,2,3].forEach(i => document.getElementById('otp' + i).value = '');
+      goScreen('otp');
+      startOtpCountdown();
+      showSimulatedSms(generatedOtp);
+      setTimeout(() => document.getElementById('otp0').focus(), 120);
+    }
+
+    function hideSimulatedSms() {
+      clearTimeout(showSimulatedSms._t);
+      const banner = document.getElementById('smsBanner');
+      if (banner) {
+        banner.classList.remove('show');
+        banner.style.display = 'none';
+      }
+    }
+
+    function showSimulatedSms(code) {
+      clearTimeout(showSimulatedSms._t);
+      const banner = document.getElementById('smsBanner');
+      if (!banner) return;
+      document.getElementById('smsBannerText').textContent = `كود التفعيل الخاص بك هو: ${code}`;
+      banner.style.display = 'flex';
+      requestAnimationFrame(() => banner.classList.add('show'));
+      showSimulatedSms._t = setTimeout(() => hideSimulatedSms(), 30000);
+    }
+
+    function autoFillOtpFromBanner() {
+      if (!generatedOtp) return;
+      for (let i = 0; i < 4; i++) {
+        document.getElementById('otp' + i).value = generatedOtp[i];
+      }
+      hideSimulatedSms();
+      verifyOtp();
+    }
+
+    function startOtpCountdown() {
+      clearInterval(otpTimerId);
+      otpRemaining = 56;
+      const draw = () => {
+        const line = document.getElementById('otpTimerLine');
+        if (otpRemaining > 0) {
+          line.textContent = `اطلب رمزًا جديدًا بعد 0:${String(otpRemaining).padStart(2, '0')} ثواني`;
+          otpRemaining--;
+        } else {
+          clearInterval(otpTimerId);
+          line.innerHTML = `<button class="otp-resend-btn" onclick="resendOtp()">إعادة إرسال الرمز</button>`;
+        }
+      };
+      draw();
+      otpTimerId = setInterval(draw, 1000);
+    }
+
+    function resendOtp() {
+      generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
+      startOtpCountdown();
+      showSimulatedSms(generatedOtp);
+    }
+
+    function onOtpInput(idx) {
+      const el = document.getElementById('otp' + idx);
+      const val = normalizeDigits(el.value).replace(/\D/g, '').slice(-1);
+      el.value = val;
+      if (val && idx < 3) document.getElementById('otp' + (idx + 1)).focus();
+      const full = [0,1,2,3].map(i => document.getElementById('otp' + i).value).join('');
+      if (full.length === 4) verifyOtp();
+    }
+
+    function onOtpKey(e, idx) {
+      if (e.key === 'Backspace' && !e.target.value && idx > 0) {
+        document.getElementById('otp' + (idx - 1)).focus();
+      }
+    }
+
+    function verifyOtp() {
+      const entered = [0,1,2,3].map(i => document.getElementById('otp' + i).value).join('');
+      if (entered !== generatedOtp) {
+        showToast('الرمز غير صحيح');
+        return;
+      }
+      clearInterval(otpTimerId);
+      hideSimulatedSms();
+      if (state.user && state.user.phone && state.user.phone !== pendingPhone) {
+        persistCurrentUserProfile();
+      }
+      if (!state.userProfiles) state.userProfiles = {};
+      const existingProf = state.userProfiles[pendingPhone];
+      const shortPhone = pendingPhone.replace('+962', '');
+      const isNew = !existingProf;
+      if (isNew) {
+        pushAdminNotification('register', 'تسجيل زبون جديد', `قام زبون جديد بالتسجيل برقم: ${pendingPhone}`, { phone: pendingPhone });
+      }
+      if (existingProf) {
+        state.user = { ...existingProf.user };
+        state.cart = afterLoginScreen === 'cart' ? { ...state.cart } : { ...(existingProf.cart || {}) };
+        state.favorites = [...(existingProf.favorites || [])];
+        state.addresses = [...(existingProf.addresses || [])];
+      } else {
+        state.user = {
+          phone: pendingPhone,
+          shortPhone,
+          firstName: '',
+          lastName: '',
+          email: `${shortPhone}@email.com`,
+          dob: new Date().toISOString().slice(0, 10),
+          points: 0,
+          freeDeliveryAvailable: true
+        };
+        // إذا دخل من السلة يبقي الأصناف التي أضافها هو للتو فقط، وإلا تبدأ سلة جديدة فارغة
+        if (afterLoginScreen !== 'cart') state.cart = {};
+        state.favorites = [];
+        state.addresses = [];
+      }
+      updateCartBadge();
+      const normPhoneShort = s => {
+        const d = normalizeDigits(s || '').replace(/\D/g, '');
+        if (!d) return '';
+        return d.startsWith('962') ? d.slice(3) : d.replace(/^0+/, '');
+      };
+      const mainAdminShort = normPhoneShort(state.settings.adminPhone || '0772979494');
+      const userShort = normPhoneShort(pendingPhone);
+
+      if (userShort && userShort === mainAdminShort) {
+        saveState();
+        afterLoginScreen = '';
+        openAdminPinGate({ isOwner: true, user: state.settings.adminPhone || '0772979494', permissions: ALL_PERMS.map(x => x.key), hasPin: Boolean(state.settings.adminPin) });
+        return;
+      }
+
+      const subAdmins = Array.isArray(state.settings.admins) ? state.settings.admins : [];
+      const subMatch = subAdmins.find(a => normPhoneShort(a.phone || a.user) && normPhoneShort(a.phone || a.user) === userShort);
+      if (subMatch) {
+        saveState();
+        afterLoginScreen = '';
+        openAdminPinGate({ isOwner: false, id: subMatch.id, user: subMatch.phone || subMatch.user, permissions: Array.isArray(subMatch.permissions) ? subMatch.permissions : [], hasPin: Boolean(subMatch.pin) });
+        return;
+      }
+
+      saveState();
+      const dest = afterLoginScreen || 'home';
+      afterLoginScreen = '';
+      goScreen(dest);
+      if (!Array.isArray(state.seenPromoPhones)) state.seenPromoPhones = [];
+      if (!state.seenPromoPhones.includes(pendingPhone)) {
+        state.seenPromoPhones.push(pendingPhone);
+        saveState();
+        document.getElementById('promoPopupModal').classList.add('open');
+      }
+    }
+
+
+    function persistCurrentUserProfile() {
+      if (!state.user || !state.user.phone) return;
+      if (!state.userProfiles) state.userProfiles = {};
+      state.userProfiles[state.user.phone] = {
+        user: { ...state.user },
+        cart: { ...state.cart },
+        favorites: [...state.favorites],
+        addresses: [...state.addresses]
+      };
+    }
+
+    function customerLogout() {
+      persistCurrentUserProfile();
+      state.user = null;
+      state.cart = {};
+      state.favorites = [];
+      state.addresses = [];
+      state.adminLoggedIn = false;
+      state.activeAdmin = null;
+      saveState();
+      renderAll();
+      renderMore();
+      showToast('تم تسجيل الخروج');
+    }
+
+    /* ===== PROFILE ===== */
+    function fillProfileForm() {
+      if (!state.user) return;
+      document.getElementById('profFirst').value = state.user.firstName || '';
+      document.getElementById('profLast').value = state.user.lastName || '';
+      document.getElementById('profPhone').value = state.user.shortPhone || state.user.phone;
+      document.getElementById('profEmail').value = state.user.email || '';
+      document.getElementById('profDob').value = state.user.dob || '2000-01-01';
+      document.getElementById('profSaveBtn').disabled = true;
+    }
+
+    function markProfileDirty() {
+      document.getElementById('profSaveBtn').disabled = false;
+    }
+
+    function saveProfile() {
+      if (!state.user) return;
+      state.user.firstName = document.getElementById('profFirst').value.trim();
+      state.user.lastName = document.getElementById('profLast').value.trim();
+      state.user.email = document.getElementById('profEmail').value.trim();
+      state.user.dob = document.getElementById('profDob').value;
+      persistCurrentUserProfile();
+      saveState();
+      document.getElementById('profSaveBtn').disabled = true;
+      updateHomeUserChip();
+      showToast('تم حفظ المعلومات الأساسية');
+    }
+
+    function openDeleteAccountConfirm() {
+      openConfirm('حذف الحساب', 'هل أنت متأكد من حذف بيانات حسابك المحلية؟', () => {
+        state.user = null;
+        saveState();
+        goScreen('home');
+        showToast('تم حذف الحساب');
+      });
+    }
+
+    /* ===== FAVORITES / ADDRESSES / ORDERS ===== */
+    function renderFavorites() {
+      const wrap = document.getElementById('favoritesContent');
+      const items = state.products.filter(p => state.favorites.includes(p.id));
+      if (!items.length) {
+        wrap.innerHTML = `<div class="empty-state"><div style="font-size:46px;">🤍</div><h2 class="empty-title">لا توجد مفضلة بعد</h2><p class="empty-sub">اضغط على القلب لإضافة منتجاتك المفضلة هنا</p></div>`;
+        return;
+      }
+      wrap.innerHTML = `<div class="products-grid">${items.map(productCardHtml).join('')}</div>`;
+    }
+
+    function openCheckoutAddress(subtotal, delivery, total) {
+      if (!state.user) {
+        afterLoginScreen = 'cart';
+        showToast('يرجى تفعيل رقم هاتفك أولاً');
+        goScreen('login');
+        return;
+      }
+      pendingCheckoutTotals = { subtotal, delivery, total };
+      goScreen('addresses');
+    }
+
+    function renderAddresses() {
+      const isCheckout = Boolean(pendingCheckoutTotals);
+      const titleEl = document.getElementById('addrScreenTitle');
+      const noticeEl = document.getElementById('checkoutAddrNotice');
+      const btnEl = document.getElementById('addrSubmitBtn');
+      const headingEl = document.getElementById('addrFormHeading');
+      if (titleEl) titleEl.textContent = isCheckout ? 'عنوان التوصيل' : t('addresses');
+      if (noticeEl) noticeEl.classList.toggle('hidden', !isCheckout);
+      if (btnEl) btnEl.textContent = isCheckout ? 'تأكيد وإرسال الطلب' : t('saveAddress');
+      if (headingEl) headingEl.textContent = isCheckout ? 'أدخل بيانات عنوان التوصيل' : t('addNewAddress');
+      const phoneInput = document.getElementById('addrPhoneInput');
+      if (phoneInput && !phoneInput.value && state.user) phoneInput.value = state.user.phone || '';
+
+      const list = document.getElementById('addressesList');
+      if (!state.addresses.length) {
+        list.innerHTML = isCheckout ? '' : `<div class="list-card" style="text-align:center; color:var(--muted);">لا توجد عناوين محفوظة</div>`;
+        return;
+      }
+      list.innerHTML = state.addresses.map((a, i) => `
+        <div class="list-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div style="flex:1; min-width:0;">
+            <strong>${esc(a.label)}</strong>
+            <div style="font-size:13px; color:var(--muted); margin-top:3px;">${esc(a.detail)}</div>
+          </div>
+          ${isCheckout
+            ? `<button onclick="useSavedAddressForCheckout(${i})" style="border:none; background:var(--green); color:#fff; border-radius:8px; padding:7px 11px; font-size:12px; font-weight:700; cursor:pointer;">استخدام</button>`
+            : `<button onclick="deleteAddress(${i})" style="border:none; background:var(--red-soft); color:var(--red); border-radius:8px; padding:6px 10px; font-weight:700; cursor:pointer;">حذف</button>`}
+        </div>
+      `).join('');
+    }
+
+    function useSavedAddressForCheckout(i) {
+      const a = state.addresses[i];
+      if (!a || !pendingCheckoutTotals) return;
+      const { subtotal, delivery, total } = pendingCheckoutTotals;
+      pendingCheckoutTotals = null;
+      placeOrder(subtotal, delivery, total, a.detail);
+    }
+
+    function submitAddressForm() {
+      const area = (document.getElementById('addrAreaInput').value || '').trim();
+      const street = (document.getElementById('addrStreetInput').value || '').trim();
+      const building = (document.getElementById('addrBuildingInput').value || '').trim();
+      const phone = normalizeDigits((document.getElementById('addrPhoneInput').value || '').trim());
+      if (!area || !street || !building || !phone) {
+        showToast('يرجى ملء جميع حقول العنوان الإجبارية');
+        return;
+      }
+      const detail = `${area} - شارع ${street} - بناية ${building} (${phone})`;
+      state.addresses.unshift({ label: area, detail });
+      persistCurrentUserProfile();
+      saveState();
+      document.getElementById('addrAreaInput').value = '';
+      document.getElementById('addrStreetInput').value = '';
+      document.getElementById('addrBuildingInput').value = '';
+
+      if (pendingCheckoutTotals) {
+        const { subtotal, delivery, total } = pendingCheckoutTotals;
+        pendingCheckoutTotals = null;
+        placeOrder(subtotal, delivery, total, detail);
+      } else {
+        renderAddresses();
+        showToast('تم حفظ العنوان');
+      }
+    }
+
+    function deleteAddress(i) {
+      state.addresses.splice(i, 1);
+      persistCurrentUserProfile();
+      saveState();
+      renderAddresses();
+    }
+
+    function renderOrders() {
+      const list = document.getElementById('ordersList');
+      const myOrders = state.user ? state.orders.filter(o => o.phone === state.user.phone) : [];
+      if (!myOrders.length) {
+        list.innerHTML = `<div class="empty-state"><div style="font-size:48px;">📦</div><h2 class="empty-title">لا توجد طلبات بعد</h2><p class="empty-sub">طلباتك ستظهر هنا بعد تأكيد الطلب</p></div>`;
+        return;
+      }
+      list.innerHTML = myOrders.map(o => `
+        <div class="list-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong>طلب #${esc(o.id)}</strong>
+            <span style="background:var(--green-soft); color:var(--green); font-size:12px; font-weight:800; padding:3px 9px; border-radius:999px;">${esc(o.status)}</span>
+          </div>
+          <div style="font-size:12.5px; color:var(--muted); margin-bottom:6px;">${esc(o.date)} • ${o.items.length} أصناف</div>
+          <div style="font-size:14.5px; font-weight:900; color:var(--navy);">${fmtPrice(o.total)} ${esc(state.settings.currency)}</div>
+        </div>
+      `).join('');
+    }
+
+    /* ===== QR CARD ===== */
+    function openQrModal() {
+      const code = state.user ? state.user.phone : 'SARSAK-GUEST';
+      document.getElementById('qrUserLabel').textContent = code;
+      document.getElementById('qrPointsLabel').textContent = `رصيد النقاط: ${state.user ? (state.user.points || 0) : 0} نقطة`;
+      let rects = '';
+      let seed = 0;
+      for (let i = 0; i < code.length; i++) seed += code.charCodeAt(i) * (i + 3);
+      for (let r = 0; r < 11; r++) {
+        for (let c = 0; c < 11; c++) {
+          const corner = (r < 3 && c < 3) || (r < 3 && c > 7) || (r > 7 && c < 3);
+          const bit = corner || ((r * 13 + c * 7 + seed) % 3 === 0);
+          if (bit) rects += `<rect x="${c * 14 + 8}" y="${r * 14 + 8}" width="12" height="12" rx="2" fill="#0B1B3B"/>`;
+        }
+      }
+      document.getElementById('qrSvgWrap').innerHTML = `<svg width="170" height="170" viewBox="0 0 170 170" style="border:1px solid var(--border); border-radius:12px; background:#fff;">${rects}</svg>`;
+      document.getElementById('qrModal').classList.add('open');
+    }
+
+    /* ===== MODALS ===== */
+    function openInfoModal(title, body) {
+      document.getElementById('infoModalTitle').textContent = title;
+      document.getElementById('infoModalBody').textContent = body;
+      document.getElementById('infoModal').classList.add('open');
+    }
+
+    function openConfirm(title, body, cb) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmBody').textContent = body;
+      confirmCallback = cb;
+      document.getElementById('confirmOkBtn').onclick = () => {
+        closeModal('confirmModal');
+        if (confirmCallback) confirmCallback();
+      };
+      document.getElementById('confirmModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    /* ===== SEPARATE ADMIN LOGIN & DASHBOARD ===== */
+    function openAdminEntry() {
+      if (state.adminLoggedIn) goScreen('admin');
+      else {
+        document.getElementById('adminLoginError').textContent = '';
+        document.getElementById('adminPassInput').value = '';
+        goScreen('admin-login');
+      }
+    }
+
+    function hasPerm(permKey) {
+      if (!state.activeAdmin) return true;
+      if (state.activeAdmin.isOwner) return true;
+      return Array.isArray(state.activeAdmin.permissions) && state.activeAdmin.permissions.includes(permKey);
+    }
+
+    function applyAdminPermissions() {
+      const allowed = [];
+      document.querySelectorAll('#adminTabsBar .admin-tab').forEach(btn => {
+        const key = btn.dataset.atab;
+        const ok = hasPerm(key);
+        btn.style.display = ok ? '' : 'none';
+        if (ok) allowed.push(key);
+      });
+      if (allowed.length && !allowed.includes(adminTab)) {
+        adminTab = allowed[0];
+      }
+      document.querySelectorAll('#adminTabsBar .admin-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.atab === adminTab);
+      });
+    }
+
+
+    function openAdminPinGate(info) {
+      pendingAdminAuth = info;
+      document.getElementById('adminPinInput').value = '';
+      document.getElementById('adminPinConfirmInput').value = '';
+      document.getElementById('adminPinError').textContent = '';
+      const isSetup = !info.hasPin;
+      document.getElementById('adminPinTitle').textContent = isSetup ? 'تعيين الرقم السري (لأول مرة)' : 'أدخل الرقم السري للأدمن';
+      document.getElementById('adminPinSub').textContent = (info.isOwner ? 'الأدمن الرئيسي: ' : 'أدمن فرعي: ') + info.user;
+      document.getElementById('adminPinLabel').textContent = isSetup ? 'اختر كلمة سر جديدة' : 'كلمة السر';
+      document.getElementById('adminPinConfirmWrap').classList.toggle('hidden', !isSetup);
+      document.getElementById('adminPinBtn').textContent = isSetup ? 'حفظ والدخول للإدارة' : 'دخول لوحة الإدارة';
+      goScreen('admin-pin');
+      setTimeout(() => document.getElementById('adminPinInput').focus(), 100);
+    }
+
+    function submitAdminPin() {
+      if (!pendingAdminAuth) return;
+      const pin = normalizeDigits(document.getElementById('adminPinInput').value).trim();
+      const err = document.getElementById('adminPinError');
+      if (!pin) { err.textContent = 'أدخل كلمة السر'; return; }
+
+      if (!pendingAdminAuth.hasPin) {
+        const conf = normalizeDigits(document.getElementById('adminPinConfirmInput').value).trim();
+        if (pin.length < 4) { err.textContent = 'كلمة السر يجب أن تكون 4 أرقام أو أحرف على الأقل'; return; }
+        if (pin !== conf) { err.textContent = 'كلمتا السر غير متطابقتين'; return; }
+        if (pendingAdminAuth.isOwner) {
+          state.settings.adminPin = pin;
+        } else {
+          const sa = (state.settings.admins || []).find(a => a.id === pendingAdminAuth.id);
+          if (sa) sa.pin = pin;
+        }
+        state.adminLoggedIn = true;
+        state.activeAdmin = { user: pendingAdminAuth.user, isOwner: pendingAdminAuth.isOwner, permissions: pendingAdminAuth.permissions };
+        pendingAdminAuth = null;
+        saveState();
+        showToast('تم تعيين كلمة السر بنجاح');
+        goScreen('admin');
+      } else {
+        const expected = pendingAdminAuth.isOwner
+          ? normalizeDigits(state.settings.adminPin || '').trim()
+          : normalizeDigits(((state.settings.admins || []).find(a => a.id === pendingAdminAuth.id) || {}).pin || '').trim();
+        if (pin === expected) {
+          state.adminLoggedIn = true;
+          state.activeAdmin = { user: pendingAdminAuth.user, isOwner: pendingAdminAuth.isOwner, permissions: pendingAdminAuth.permissions };
+          pendingAdminAuth = null;
+          saveState();
+          goScreen('admin');
+        } else {
+          err.textContent = 'كلمة السر غير صحيحة';
+        }
+      }
+    }
+
+    function resetSubAdminPin(id) {
+      const sa = (state.settings.admins || []).find(a => a.id === id);
+      if (!sa) return;
+      sa.pin = '';
+      saveState();
+      renderAdmin();
+      showToast('تم مسح كلمة سر الأدمن، سيُطلب منه تعيين كلمة سر جديدة عند دخوله القادم');
+    }
+
+    function resetMainAdminPin() {
+      state.settings.adminPin = '';
+      saveState();
+      showToast('تم مسح كلمة السر الرئيسية، ستُطلب منك كلمة سر جديدة عند دخولك القادم');
+    }
+
+    function handleCatImagePick(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const max = 260;
+          const scale = Math.min(1, max / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          tempCatImage = canvas.toDataURL('image/jpeg', 0.72);
+          const pv = document.getElementById('apCatImgPreview');
+          if (pv) pv.innerHTML = `<img src="${tempCatImage}" style="max-height:60px; border-radius:8px;">`;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function adminLogin() {
+      const u = document.getElementById('adminUserInput').value.trim().toLowerCase();
+      const p = normalizeDigits(document.getElementById('adminPassInput').value).trim();
+      const expU = String(state.settings.adminUser || 'admin').trim().toLowerCase();
+      const expP = normalizeDigits(state.settings.adminPass || '1234').trim();
+
+      if (u === expU && p === expP) {
+        state.adminLoggedIn = true;
+        state.activeAdmin = { user: state.settings.adminUser || 'admin', isOwner: true, permissions: ALL_PERMS.map(x => x.key) };
+        saveState();
+        goScreen('admin');
+        return;
+      }
+
+      const subAdmins = Array.isArray(state.settings.admins) ? state.settings.admins : [];
+      const match = subAdmins.find(a =>
+        String(a.user || '').trim().toLowerCase() === u &&
+        normalizeDigits(a.pass || '').trim() === p
+      );
+      if (match) {
+        state.adminLoggedIn = true;
+        state.activeAdmin = { user: match.user, isOwner: false, permissions: Array.isArray(match.permissions) ? match.permissions : [] };
+        saveState();
+        goScreen('admin');
+      } else {
+        document.getElementById('adminLoginError').textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة';
+      }
+    }
+
+    function adminLogout() {
+      state.adminLoggedIn = false;
+      state.activeAdmin = null;
+      saveState();
+      goScreen('home');
+    }
+
+    function switchAdminTab(tab) {
+      if (!hasPerm(tab)) {
+        showToast('ليس لديك صلاحية لهذا القسم');
+        return;
+      }
+      adminTab = tab;
+      document.querySelectorAll('.admin-tab').forEach(b => b.classList.toggle('active', b.dataset.atab === tab));
+      renderAdmin();
+    }
+
+    function previewDiscountPrice() {
+      const base = parseFloat(normalizeDigits(document.getElementById('apPrice')?.value || '0')) || 0;
+      const disc = Math.min(99, Math.max(0, parseFloat(normalizeDigits(document.getElementById('apDiscount')?.value || '0')) || 0));
+      const wh = parseFloat(normalizeDigits(document.getElementById('apWholesale')?.value || '0')) || 0;
+      const el = document.getElementById('apPricePreview');
+      if (!el) return;
+      const finalP = disc > 0 ? base * (1 - disc / 100) : base;
+      const profit = finalP - wh;
+      el.innerHTML = base > 0
+        ? `السعر للزبون: <strong style="color:#4ade80;">${finalP.toFixed(2)}</strong> ${esc(state.settings.currency)}` +
+          (disc > 0 ? ` (خصم ${Math.round(disc)}%)` : '') +
+          (wh > 0 ? ` • صافي الربح للحبة: <strong style="color:${profit >= 0 ? '#86efac' : '#f87171'};">${profit.toFixed(2)}</strong>` : '')
+        : '';
+    }
+
+    function getOrderIsoDate(o) {
+      if (o.isoDate && /^\d{4}-\d{2}-\d{2}$/.test(o.isoDate)) return o.isoDate;
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function applySalesFilter() {
+      salesFromDate = document.getElementById('salesFrom')?.value || '';
+      salesToDate = document.getElementById('salesTo')?.value || '';
+      renderAdmin();
+    }
+
+    function resetSalesFilter() {
+      salesFromDate = '';
+      salesToDate = '';
+      renderAdmin();
+    }
+
+    function addSubAdmin() {
+      const phone = normalizeDigits((document.getElementById('newAdminPhone')?.value || '')).replace(/\D/g, '');
+      const perms = Array.from(document.querySelectorAll('.new-admin-perm:checked')).map(cb => cb.value);
+      if (phone.length < 9) { showToast('أدخل رقم هاتف صحيح'); return; }
+      if (!perms.length) { showToast('اختر صلاحية واحدة على الأقل'); return; }
+      const short = phone.startsWith('962') ? phone.slice(3) : phone.replace(/^0+/, '');
+      const mainShort = normalizeDigits(state.settings.adminPhone || '0772979494').replace(/\D/g, '').replace(/^962/, '').replace(/^0+/, '');
+      if (short === mainShort) { showToast('هذا الرقم للأدمن الرئيسي'); return; }
+      if (!Array.isArray(state.settings.admins)) state.settings.admins = [];
+      if (state.settings.admins.some(a => String(a.phone || a.user).replace(/\D/g, '').replace(/^962/, '').replace(/^0+/, '') === short)) {
+        showToast('هذا الرقم مضاف بالفعل'); return;
+      }
+      state.settings.admins.push({ id: 'adm_' + Date.now(), user: phone, phone, pin: '', permissions: perms });
+      saveState();
+      renderAdmin();
+      showToast('تمت إضافة الأدمن الفرعي؛ سيُطلب منه إنشاء كلمة سر عند أول دخول');
+    }
+
+    function deleteSubAdmin(id) {
+      if (!Array.isArray(state.settings.admins)) return;
+      state.settings.admins = state.settings.admins.filter(a => a.id !== id);
+      saveState();
+      renderAdmin();
+      showToast('تم حذف الأدمن');
+    }
+
+
+    function pushAdminNotification(type, title, message, meta) {
+      if (!Array.isArray(state.adminNotifications)) state.adminNotifications = [];
+      state.adminNotifications.unshift({
+        id: 'n_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+        type,
+        title,
+        message,
+        meta: meta || {},
+        time: new Date().toLocaleTimeString('ar-JO', { hour: '2-digit', minute: '2-digit' }),
+        date: new Date().toLocaleDateString('ar-JO'),
+        read: false
+      });
+      if (state.adminNotifications.length > 60) state.adminNotifications = state.adminNotifications.slice(0, 60);
+      updateAdminNotifBadge();
+    }
+
+    function updateAdminNotifBadge() {
+      const badge = document.getElementById('adminNotifBadge');
+      if (!badge) return;
+      const unread = (state.adminNotifications || []).filter(n => !n.read).length;
+      badge.textContent = unread;
+      badge.classList.toggle('hidden', unread === 0);
+    }
+
+    function openAdminNotifications() {
+      const list = document.getElementById('adminNotifList');
+      const items = state.adminNotifications || [];
+      list.innerHTML = items.length ? items.map(n => `
+        <button onclick="handleAdminNotifClick('${esc(n.id)}')" style="width:100%; text-align:right; border:1px solid var(--border); background:${n.read ? '#fff' : '#f0fdf4'}; border-radius:12px; padding:10px 12px; margin-bottom:8px; cursor:pointer; display:block;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+            <strong style="font-size:13px; color:var(--navy);">${n.type === 'order' ? '🛒 ' : '👤 '}${esc(n.title)}</strong>
+            <span style="font-size:11px; color:var(--muted);">${esc(n.time || '')}</span>
+          </div>
+          <div style="font-size:12.5px; color:#334155;">${esc(n.message)}</div>
+          <div style="font-size:11px; color:var(--green); font-weight:700; margin-top:4px;">${n.type === 'order' ? 'اضغط لفتح الطلب ←' : 'اضغط لعرض معلومات الزبون ←'}</div>
+        </button>
+      `).join('') : `<div style="text-align:center; color:var(--muted); padding:26px 0;">لا توجد إشعارات جديدة</div>`;
+      document.getElementById('adminNotifModal').classList.add('open');
+    }
+
+    function handleAdminNotifClick(id) {
+      const n = (state.adminNotifications || []).find(x => x.id === id);
+      if (!n) return;
+      n.read = true;
+      saveState();
+      updateAdminNotifBadge();
+      closeModal('adminNotifModal');
+      if (n.type === 'order' && n.meta && n.meta.orderId) {
+        highlightedOrderId = n.meta.orderId;
+        adminTab = 'orders';
+        renderAdmin();
+        setTimeout(() => {
+          const el = document.getElementById('adm-ord-' + highlightedOrderId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 80);
+      } else {
+        const phone = (n.meta && n.meta.phone) || '';
+        const prof = (state.userProfiles && phone && state.userProfiles[phone] && state.userProfiles[phone].user) || null;
+        const name = prof ? ([prof.firstName, prof.lastName].filter(Boolean).join(' ') || 'لم يُضف اسماً بعد') : 'غير مسجل';
+        const email = (prof && prof.email) || '-';
+        const dob = (prof && prof.dob) || '-';
+        const pts = (prof && prof.points) || 0;
+        openInfoModal('معلومات الزبون', `الاسم: ${name} | الهاتف: ${phone || '-'} | البريد: ${email} | تاريخ الميلاد: ${dob} | النقاط: ${pts}`);
+      }
+    }
+
+    function markAllAdminNotifsRead() {
+      (state.adminNotifications || []).forEach(n => n.read = true);
+      saveState();
+      updateAdminNotifBadge();
+      openAdminNotifications();
+    }
+
+    function clearAdminNotifs() {
+      state.adminNotifications = [];
+      saveState();
+      updateAdminNotifBadge();
+      openAdminNotifications();
+    }
+
+    function openDatePicker(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (typeof el.showPicker === 'function') {
+        try { el.showPicker(); return; } catch (e) {}
+      }
+      el.focus();
+    }
+
+    function renderAdmin() {
+      applyAdminPermissions();
+      updateAdminNotifBadge();
+      const ahp = document.getElementById('adminHeaderPhone');
+      if (ahp) ahp.textContent = (state.activeAdmin && state.activeAdmin.user) || state.settings.adminPhone || '0772979494';
+      const body = document.getElementById('adminBody');
+      if (adminTab === 'products') {
+        const editing = editingProductId ? state.products.find(x => x.id === editingProductId) : null;
+        const editBase = editing ? ((Number(editing.oldPrice) > Number(editing.price)) ? editing.oldPrice : editing.price) : '';
+        const editDisc = editing ? (Number(editing.discountPct) > 0 ? editing.discountPct : (Number(editing.oldPrice) > Number(editing.price) ? Math.round(((editing.oldPrice - editing.price) / editing.oldPrice) * 100) : '')) : '';
+        const editWh = editing ? (editing.wholesalePrice || '') : '';
+        body.innerHTML = `
+          <div class="admin-card" style="margin-bottom:14px;">
+            <strong style="display:block; margin-bottom:10px;">${editing ? 'تعديل صنف' : 'إضافة صنف جديد'}</strong>
+            <input id="apName" class="admin-input" placeholder="اسم المنتج" value="${editing ? esc(editing.name) : ''}" style="margin-bottom:8px;" />
+            <label style="display:block; font-size:12.5px; color:#86efac; margin-bottom:8px; cursor:pointer; padding:10px; border:1px dashed rgba(134,239,172,0.5); border-radius:10px; text-align:center;">
+              📷 إضافة صورة للصنف
+              <input type="file" accept="image/*" style="display:none;" onchange="handleProductImagePick(event)" />
+            </label>
+            <div id="apImgPreview" style="margin-bottom:8px; text-align:center;">${(tempProductImage || (editing && editing.image)) ? `<img src="${tempProductImage || editing.image}" style="max-height:80px; border-radius:8px;">` : ''}</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+              <div>
+                <label style="font-size:11px; color:#94a3b8; display:block; margin-bottom:3px;">سعر البيع للحبة</label>
+                <input id="apPrice" class="admin-input" type="number" step="0.01" placeholder="مثال: 1.25" value="${editBase}" oninput="previewDiscountPrice()" />
+              </div>
+              <div>
+                <label style="font-size:11px; color:#94a3b8; display:block; margin-bottom:3px;">نسبة الخصم % (إن وجد)</label>
+                <input id="apDiscount" class="admin-input" type="number" step="1" min="0" max="99" placeholder="مثال: 20" value="${editDisc}" oninput="previewDiscountPrice()" />
+              </div>
+            </div>
+            <div style="margin-bottom:6px;">
+              <label style="font-size:11px; color:#94a3b8; display:block; margin-bottom:3px;">سعر الجملة للحبة</label>
+              <input id="apWholesale" class="admin-input" type="number" step="0.01" placeholder="مثال: 0.75" value="${editWh}" oninput="previewDiscountPrice()" />
+            </div>
+            <div id="apPricePreview" style="font-size:12px; color:#cbd5e1; margin-bottom:8px; min-height:16px;"></div>
+            <select id="apCat" class="admin-input" style="margin-bottom:8px;">
+              ${state.settings.categories.map(c => `<option value="${esc(c)}" ${editing && editing.category === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+            </select>
+            <input id="apNewCat" class="admin-input" placeholder="أو اكتب اسم مجموعة جديدة (مثال: خضار وفواكه)" style="margin-bottom:8px;" />
+            <label style="display:block; font-size:12.5px; color:#93c5fd; margin-bottom:8px; cursor:pointer; padding:9px; border:1px dashed rgba(147,197,253,0.45); border-radius:10px; text-align:center;">
+              🖼️ إضافة صورة للقسم (اختياري)
+              <input type="file" accept="image/*" style="display:none;" onchange="handleCatImagePick(event)" />
+            </label>
+            <div id="apCatImgPreview" style="margin-bottom:8px; text-align:center;">${tempCatImage ? `<img src="${tempCatImage}" style="max-height:60px; border-radius:8px;">` : ''}</div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-green" style="height:42px;" onclick="saveAdminProduct()">${editing ? 'حفظ التعديل' : 'إضافة المنتج'}</button>
+              ${editing ? `<button class="admin-pill-btn" style="background:#334155; color:#fff;" onclick="cancelEditProduct()">إلغاء</button>` : ''}
+            </div>
+          </div>
+          ${state.products.map(p => {
+            const disc = Number(p.discountPct) > 0 ? Math.round(p.discountPct) : (Number(p.oldPrice) > Number(p.price) ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0);
+            const wh = Number(p.wholesalePrice || 0);
+            const profit = Number(p.price || 0) - wh;
+            return `
+            <div class="admin-list-item">
+              <div style="width:46px; height:46px; border-radius:10px; background:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0; font-size:24px; position:relative;">
+                ${p.image ? `<img src="${p.image}" style="width:100%;height:100%;object-fit:contain;">` : esc(p.emoji || '🛒')}
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(p.name)}</div>
+                <div style="font-size:11.5px; color:#86efac;">
+                  بيع: ${fmtPrice(p.price)} ${esc(state.settings.currency)}
+                  ${disc > 0 ? `<span style="background:#7f1d1d; color:#fecaca; padding:1px 5px; border-radius:5px; font-size:10px; margin:0 3px;">-${disc}%</span>` : ''}
+                </div>
+                <div style="font-size:11px; color:#94a3b8;">جملة: ${fmtPrice(wh)} • ربح الحبة: ${fmtPrice(profit)} ${esc(state.settings.currency)}</div>
+              </div>
+              <button class="admin-pill-btn" style="background:#1e3a8a; color:#fff;" onclick="editAdminProduct('${esc(p.id)}')">تعديل</button>
+              <button class="admin-pill-btn" style="background:#7f1d1d; color:#fecaca;" onclick="deleteAdminProduct('${esc(p.id)}')">حذف</button>
+            </div>`;
+          }).join('')}
+        `;
+        previewDiscountPrice();
+      } else if (adminTab === 'promos') {
+        body.innerHTML = `
+          <div class="admin-card" style="margin-bottom:14px;">
+            <strong style="display:block; margin-bottom:10px;">إضافة إعلان جديد</strong>
+            <input id="prBadge" class="admin-input" placeholder="عنوان صغير فوق الإعلان" style="margin-bottom:8px;" />
+            <input id="prTitle" class="admin-input" placeholder="العنوان الرئيسي" style="margin-bottom:8px;" />
+            <input id="prSub" class="admin-input" placeholder="العرض الأحمر (مثال: توصيل مجاني)" style="margin-bottom:10px;" />
+            <label style="display:block; font-size:12.5px; color:#86efac; margin-bottom:8px; cursor:pointer; padding:10px; border:1px dashed rgba(134,239,172,0.5); border-radius:10px; text-align:center;">
+              📷 اختيار صورة لمربع الإعلان
+              <input type="file" accept="image/*" style="display:none;" onchange="handlePromoImagePick(event)" />
+            </label>
+            <div id="prImgPreview" style="margin-bottom:8px; text-align:center;">${tempPromoImage ? `<img src="${tempPromoImage}" style="max-height:80px; border-radius:8px;">` : ''}</div>
+            <button class="btn-green" style="height:42px;" onclick="addAdminPromo()">إضافة الإعلان</button>
+          </div>
+          ${state.promos.map(pr => `
+            <div class="admin-list-item" style="justify-content:space-between;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                ${pr.image ? `<img src="${pr.image}" style="width:44px; height:44px; border-radius:8px; object-fit:cover; flex-shrink:0;">` : ''}
+                <div><strong>${esc(pr.title)}</strong><div style="font-size:12px; color:#94a3b8;">${esc(pr.badge)} • ${esc(pr.sub)}</div></div>
+              </div>
+              <button class="admin-pill-btn" style="background:#7f1d1d; color:#fecaca;" onclick="deleteAdminPromo('${esc(pr.id)}')">حذف</button>
+            </div>
+          `).join('')}
+        `;
+      } else if (adminTab === 'orders') {
+        body.innerHTML = state.orders.length
+          ? state.orders.map((o, i) => `
+              <div id="adm-ord-${esc(o.id)}" class="admin-card" style="margin-bottom:10px; ${highlightedOrderId === o.id ? 'border:2px solid #4ade80; box-shadow:0 0 0 3px rgba(74,222,128,0.18);' : ''}">
+                <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                  <strong>#${esc(o.id)}</strong>
+                  <span style="color:#86efac;">${fmtPrice(o.total)} ${esc(state.settings.currency)}</span>
+                </div>
+                <div style="font-size:12px; color:#94a3b8; margin-bottom:4px;">${esc(o.phone)} • ${esc(o.date)} • ${o.items.length} أصناف</div>${o.address ? `<div style="font-size:11.5px; color:#cbd5e1; margin-bottom:8px;">📍 ${esc(o.address)}</div>` : ''}
+                <select class="admin-input" onchange="updateOrderStatus(${i}, this.value)">
+                  ${['قيد التجهيز', 'خرج للتوصيل', 'تم التسليم'].map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                </select>
+              </div>
+            `).join('')
+          : `<div class="admin-card" style="text-align:center; color:#94a3b8;">لا توجد طلبات حتى الآن</div>`;
+      } else if (adminTab === 'sales') {
+        const today = new Date().toISOString().slice(0, 10);
+        const monthPrefix = today.slice(0, 7);
+        const yearPrefix = today.slice(0, 4);
+        let dailyProfit = 0, monthlyProfit = 0, yearlyProfit = 0, rangeProfit = 0;
+        const itemMap = {};
+
+        state.orders.forEach(o => {
+          const iso = getOrderIsoDate(o);
+          const inRange = (!salesFromDate || iso >= salesFromDate) && (!salesToDate || iso <= salesToDate);
+          (o.items || []).forEach(it => {
+            const pRef = state.products.find(x => x.id === it.id || x.name === it.name);
+            const saleP = Number(it.price || 0);
+            const whP = it.wholesalePrice != null ? Number(it.wholesalePrice) : Number(pRef?.wholesalePrice || 0);
+            const qty = Number(it.qty || 1);
+            const net = (saleP - whP) * qty;
+            if (iso === today) dailyProfit += net;
+            if (iso.startsWith(monthPrefix)) monthlyProfit += net;
+            if (iso.startsWith(yearPrefix)) yearlyProfit += net;
+            if (inRange) {
+              rangeProfit += net;
+              const key = it.name;
+              if (!itemMap[key]) itemMap[key] = { name: it.name, qty: 0, wholesale: whP, sale: saleP, profit: 0 };
+              itemMap[key].qty += qty;
+              itemMap[key].profit += net;
+            }
+          });
+        });
+
+        const soldList = Object.values(itemMap);
+        body.innerHTML = `
+          <div class="kpi-grid">
+            <div class="kpi-box"><span class="kpi-label">ربح اليوم</span><div class="kpi-val">${fmtPrice(dailyProfit)} ${esc(state.settings.currency)}</div></div>
+            <div class="kpi-box"><span class="kpi-label">ربح الشهر</span><div class="kpi-val">${fmtPrice(monthlyProfit)} ${esc(state.settings.currency)}</div></div>
+            <div class="kpi-box"><span class="kpi-label">ربح السنة</span><div class="kpi-val">${fmtPrice(yearlyProfit)} ${esc(state.settings.currency)}</div></div>
+            <div class="kpi-box" style="border-color:rgba(74,222,128,0.45);"><span class="kpi-label">ربح الفترة المحددة</span><div class="kpi-val">${fmtPrice(rangeProfit)} ${esc(state.settings.currency)}</div></div>
+          </div>
+          <div class="admin-card" style="margin-bottom:12px;">
+            <strong style="display:block; margin-bottom:8px;">تحديد من تاريخ إلى تاريخ</strong>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+              <div>
+                <label style="font-size:11px; color:#94a3b8; display:block; margin-bottom:3px;">من تاريخ</label>
+                <div style="position:relative; display:flex; align-items:center;">
+                  <input id="salesFrom" type="date" class="admin-input" style="padding-inline-end:36px;" value="${esc(salesFromDate)}" />
+                  <button type="button" onclick="openDatePicker('salesFrom')" style="position:absolute; inset-inline-end:6px; border:none; background:transparent; color:#4ade80; cursor:pointer; padding:4px;" aria-label="اختر من التقويم">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div>
+                <label style="font-size:11px; color:#94a3b8; display:block; margin-bottom:3px;">إلى تاريخ</label>
+                <div style="position:relative; display:flex; align-items:center;">
+                  <input id="salesTo" type="date" class="admin-input" style="padding-inline-end:36px;" value="${esc(salesToDate)}" />
+                  <button type="button" onclick="openDatePicker('salesTo')" style="position:absolute; inset-inline-end:6px; border:none; background:transparent; color:#4ade80; cursor:pointer; padding:4px;" aria-label="اختر من التقويم">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-green" style="height:40px;" onclick="applySalesFilter()">عرض المبيعات</button>
+              <button class="admin-pill-btn" style="background:#334155; color:#fff; padding:0 14px;" onclick="resetSalesFilter()">الكل</button>
+            </div>
+          </div>
+          <div class="admin-card">
+            <strong style="display:block; margin-bottom:6px;">تفاصيل الأصناف المباعة</strong>
+            ${soldList.length ? `
+              <table class="sales-table">
+                <thead>
+                  <tr><th>الصنف</th><th>الكمية</th><th>جملة</th><th>بيع</th><th>الربح</th></tr>
+                </thead>
+                <tbody>
+                  ${soldList.map(s => `
+                    <tr>
+                      <td style="max-width:120px;">${esc(s.name)}</td>
+                      <td>${s.qty}</td>
+                      <td>${fmtPrice(s.wholesale)}</td>
+                      <td>${fmtPrice(s.sale)}</td>
+                      <td style="color:${s.profit >= 0 ? '#4ade80' : '#f87171'}; font-weight:800;">${fmtPrice(s.profit)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            ` : `<div style="text-align:center; color:#94a3b8; padding:18px 0;">لا توجد مبيعات في هذه الفترة</div>`}
+          </div>
+        `;
+      } else if (adminTab === 'settings') {
+        const subAdmins = Array.isArray(state.settings.admins) ? state.settings.admins : [];
+        body.innerHTML = `
+          <div class="admin-card" style="margin-bottom:14px;">
+            <strong style="display:block; margin-bottom:10px;">إعدادات المتجر</strong>
+            <div class="form-group"><label style="font-size:12.5px; color:#cbd5e1;">اسم المتجر</label><input id="stName" class="admin-input" value="${esc(state.settings.storeName)}" /></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;" class="form-group">
+              <div><label style="font-size:12.5px; color:#cbd5e1;">العملة</label><input id="stCur" class="admin-input" value="${esc(state.settings.currency)}" /></div>
+              <div><label style="font-size:12.5px; color:#cbd5e1;">رسوم التوصيل</label><input id="stDel" class="admin-input" type="number" step="0.1" value="${state.settings.deliveryFee}" /></div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;" class="form-group">
+              <div><label style="font-size:12.5px; color:#cbd5e1;">رقم هاتف الأدمن الرئيسي</label><input id="stAdminPhone" class="admin-input" dir="ltr" value="${esc(state.settings.adminPhone || '0772979494')}" /></div>
+              <div><label style="font-size:12.5px; color:#cbd5e1;">كلمة المرور الرئيسية</label><input id="stPass" class="admin-input" dir="ltr" value="${esc(state.settings.adminPass)}" /></div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-green" style="height:42px;" onclick="saveAdminSettings()">حفظ الإعدادات</button>
+              <button class="admin-pill-btn" style="background:#1e3a8a; color:#bfdbfe; padding:0 12px;" onclick="resetMainAdminPin()">تصفير سري</button>
+            </div>
+          </div>
+
+          <div class="admin-card" style="margin-bottom:14px;">
+            <strong style="display:block; margin-bottom:6px;">حفظ ونسخ احتياطي للبيانات</strong>
+            <p style="font-size:12px; color:#94a3b8; margin:0 0 10px;">يتم حفظ كل تغيير تلقائياً على الجهاز، ويمكنك تحميل نسخة احتياطية أو استعادتها بأي وقت.</p>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-green" style="height:40px; font-size:13px;" onclick="exportBackupJson()">تحميل نسخة احتياطية</button>
+              <label style="flex:1; height:40px; border:1px solid rgba(147,197,253,0.45); border-radius:12px; color:#93c5fd; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+                استعادة نسخة
+                <input type="file" accept="application/json,.json" style="display:none;" onchange="importBackupJson(event)" />
+              </label>
+            </div>
+          </div>
+
+          <div class="admin-card" style="margin-bottom:14px;">
+            <strong style="display:block; margin-bottom:10px;">إضافة أدمن فرعي برقم الهاتف</strong>
+            <div style="margin-bottom:8px;">
+              <input id="newAdminPhone" class="admin-input" type="tel" inputmode="numeric" dir="ltr" placeholder="07XXXXXXXX" />
+            </div>
+            <div style="font-size:12px; color:#94a3b8; margin-bottom:4px;">الصلاحيات المسموح بها:</div>
+            <div class="perm-grid">
+              ${ALL_PERMS.map(pm => `<label class="perm-check"><input type="checkbox" class="new-admin-perm" value="${pm.key}" checked /><span>${pm.label}</span></label>`).join('')}
+            </div>
+            <button class="btn-green" style="height:42px;" onclick="addSubAdmin()">إضافة الأدمن</button>
+          </div>
+
+          ${subAdmins.length ? `
+            <div class="admin-card">
+              <strong style="display:block; margin-bottom:10px;">المشرفون المضافون</strong>
+              ${subAdmins.map(a => `
+                <div class="admin-list-item" style="justify-content:space-between; background:rgba(6,16,36,0.45);">
+                  <div>
+                    <strong style="display:block; font-size:13.5px;">${esc(a.user)}</strong>
+                    <div>${(a.permissions || []).map(k => {
+                      const lbl = (ALL_PERMS.find(x => x.key === k) || {}).label || k;
+                      return `<span class="perm-badge">${esc(lbl)}</span>`;
+                    }).join('')}</div>
+                  </div>
+                  <div style="display:flex; gap:5px;">
+                    <button class="admin-pill-btn" style="background:#1e3a8a; color:#bfdbfe;" onclick="resetSubAdminPin('${esc(a.id)}')">تصفير السر</button>
+                    <button class="admin-pill-btn" style="background:#7f1d1d; color:#fecaca;" onclick="deleteSubAdmin('${esc(a.id)}')">حذف</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        `;
+      } else if (adminTab === 'code') {
+        const htmlSrc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        body.innerHTML = `
+          <div class="admin-card">
+            <strong style="display:block; margin-bottom:10px;">كود التطبيق الكامل (HTML)</strong>
+            <textarea id="codeViewer" class="code-area" readonly>${esc(htmlSrc)}</textarea>
+            <div style="display:flex; gap:8px; margin-top:10px;">
+              <button class="btn-green" style="height:42px;" onclick="copyAppCode()">نسخ الكود</button>
+              <button class="admin-pill-btn" style="background:#1e3a8a; color:#fff; padding:0 16px;" onclick="downloadAppCode()">تحميل</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function handleProductImagePick(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const max = 360;
+          const scale = Math.min(1, max / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          tempProductImage = canvas.toDataURL('image/jpeg', 0.72);
+          document.getElementById('apImgPreview').innerHTML = `<img src="${tempProductImage}" style="max-height:80px; border-radius:8px;">`;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveAdminProduct() {
+      const name = document.getElementById('apName').value.trim();
+      const basePrice = parseFloat(normalizeDigits(document.getElementById('apPrice').value));
+      const discountPct = Math.min(99, Math.max(0, parseFloat(normalizeDigits(document.getElementById('apDiscount').value)) || 0));
+      const wholesalePrice = Math.max(0, parseFloat(normalizeDigits(document.getElementById('apWholesale').value)) || 0);
+      const newCatName = (document.getElementById('apNewCat')?.value || '').trim();
+      const category = newCatName || document.getElementById('apCat').value;
+      if (newCatName && !state.settings.categories.includes(newCatName)) {
+        state.settings.categories.push(newCatName);
+      }
+      if (tempCatImage) {
+        if (!state.settings.categoryImages) state.settings.categoryImages = {};
+        state.settings.categoryImages[category] = tempCatImage;
+        tempCatImage = '';
+      }
+      if (!name || isNaN(basePrice) || basePrice <= 0) { showToast('أدخل اسم الصنف وسعره'); return; }
+
+      const finalPrice = discountPct > 0 ? Number((basePrice * (1 - discountPct / 100)).toFixed(2)) : basePrice;
+      const oldPrice = discountPct > 0 ? basePrice : 0;
+
+      if (editingProductId) {
+        const p = state.products.find(x => x.id === editingProductId);
+        if (p) {
+          p.name = name;
+          p.price = finalPrice;
+          p.oldPrice = oldPrice;
+          p.discountPct = Math.round(discountPct);
+          p.wholesalePrice = wholesalePrice;
+          p.category = category;
+          p.featured = discountPct > 0 || p.featured;
+          if (tempProductImage) p.image = tempProductImage;
+        }
+        editingProductId = null;
+      } else {
+        state.products.unshift({
+          id: 'p' + Date.now(), name, price: finalPrice, oldPrice,
+          discountPct: Math.round(discountPct), wholesalePrice, category,
+          emoji: '🛍️', tint: '#f0fdf4', featured: discountPct > 0, latest: true, image: tempProductImage
+        });
+      }
+      tempProductImage = '';
+      saveState();
+      renderAdmin();
+      renderHome();
+      showToast('تم حفظ الصنف');
+    }
+
+    function editAdminProduct(id) {
+      editingProductId = id;
+      tempProductImage = '';
+      renderAdmin();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cancelEditProduct() {
+      editingProductId = null;
+      tempProductImage = '';
+      renderAdmin();
+    }
+
+    function deleteAdminProduct(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      delete state.cart[id];
+      saveState();
+      updateCartBadge();
+      renderAdmin();
+      renderHome();
+    }
+
+    function handlePromoImagePick(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const max = 480;
+          const scale = Math.min(1, max / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          tempPromoImage = canvas.toDataURL('image/jpeg', 0.74);
+          const pv = document.getElementById('prImgPreview');
+          if (pv) pv.innerHTML = `<img src="${tempPromoImage}" style="max-height:80px; border-radius:8px;">`;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addAdminPromo() {
+      const badge = document.getElementById('prBadge').value.trim() || 'عرض خاص';
+      const title = document.getElementById('prTitle').value.trim();
+      const sub = document.getElementById('prSub').value.trim() || 'لفترة محدودة';
+      if (!title && !tempPromoImage) { showToast('أدخل عنوان الإعلان أو اختر صورة'); return; }
+      state.promos.unshift({
+        id: 'pr' + Date.now(), badge, title, sub,
+        image: tempPromoImage || '',
+        bg: 'linear-gradient(125deg, #15803d 0%, #0b56a4 100%)', emoji: '🎉'
+      });
+      tempPromoImage = '';
+      saveState();
+      renderAdmin();
+      renderHero();
+      showToast('تمت إضافة الإعلان');
+    }
+
+    function deleteAdminPromo(id) {
+      state.promos = state.promos.filter(p => p.id !== id);
+      saveState();
+      renderAdmin();
+      renderHero();
+    }
+
+    function updateOrderStatus(idx, st) {
+      if (state.orders[idx]) {
+        state.orders[idx].status = st;
+        saveState();
+        showToast('تم تحديث حالة الطلب');
+      }
+    }
+
+    function saveAdminSettings() {
+      state.settings.storeName = document.getElementById('stName').value.trim() || 'سوبر ماركت السرسك';
+      state.settings.currency = document.getElementById('stCur').value.trim() || 'د.أ.';
+      state.settings.deliveryFee = parseFloat(normalizeDigits(document.getElementById('stDel').value)) || 0;
+      state.settings.adminPhone = normalizeDigits(document.getElementById('stAdminPhone').value).trim() || '0772979494';
+      state.settings.adminPass = normalizeDigits(document.getElementById('stPass').value).trim() || '1234';
+      saveState();
+      renderAll();
+      showToast('تم حفظ الإعدادات');
+    }
+
+    function copyAppCode() {
+      const ta = document.getElementById('codeViewer');
+      ta.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ta.value).then(() => showToast('تم نسخ الكود')).catch(() => showToast('حدد الكود وانسخه يدوياً'));
+      } else {
+        showToast('حدد الكود وانسخه يدوياً');
+      }
+    }
+
+    function downloadAppCode() {
+      const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sarsak_market.html';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderAll() {
+      applyLang();
+      updateCartBadge();
+      renderHome();
+      if (currentScreen === 'more') renderMore();
+      if (currentScreen === 'categories') renderCategories();
+      if (currentScreen === 'offers') renderOffers();
+      if (currentScreen === 'cart') renderCart();
+    }
+
+    if (!state.user) { state.cart = {}; }
+    updateAdminNotifBadge();
+    renderAll();
+    (function startSplash() {
+      const sp = document.getElementById('splashScreen');
+      if (!sp) return;
+      const hideSplash = () => sp.classList.add('hide');
+      sp.addEventListener('click', hideSplash);
+      setTimeout(hideSplash, 4550);
+    })();
+    window.addEventListener('pagehide', () => saveState());
+    window.addEventListener('beforeunload', () => saveState());
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') saveState();
+    });
+
+    // ===== PWA (Manifest + Service Worker + Smart Install Banner) =====
+    let deferredInstallPrompt = null;
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIosSafari = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (!isStandalone && !(function(){try{return localStorage.getItem('sarsak_pwa_dismissed');}catch(e){return null;}})()) {
+        const b = document.getElementById('pwaInstallBanner');
+        if (b) b.classList.remove('hidden');
+      }
+    });
+
+    function triggerPwaInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.finally(() => {
+          deferredInstallPrompt = null;
+          dismissPwaBanner();
+        });
+      } else if (isIosSafari) {
+        openInfoModal('تثبيت على الآيفون', '1. اضغط زر المشاركة (⬆️) في أسفل Safari.\n2. اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen).');
+      } else {
+        showToast('افتح قائمة المتصفح واختر إضافة إلى الشاشة الرئيسية');
+      }
+    }
+
+    function dismissPwaBanner() {
+      const b = document.getElementById('pwaInstallBanner');
+      if (b) b.classList.add('hidden');
+      try { localStorage.setItem('sarsak_pwa_dismissed', '1'); } catch (e) {}
+    }
+
+    if (isIosSafari && !isStandalone && !(function(){try{return localStorage.getItem('sarsak_pwa_dismissed');}catch(e){return null;}})()) {
+      setTimeout(() => {
+        const b = document.getElementById('pwaInstallBanner');
+        const sub = document.getElementById('pwaBannerSub');
+        const btn = document.getElementById('pwaInstallBtn');
+        if (sub) sub.textContent = 'اضغط مشاركة ⬆️ ثم إضافة للشاشة الرئيسية';
+        if (btn) btn.textContent = 'كيف؟';
+        if (b) b.classList.remove('hidden');
+      }, 5600);
+    }
+  </script>
+</body>
+</html>
