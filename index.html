@@ -1049,6 +1049,16 @@
     .cat-count { font-size: 12px; color: var(--muted); }
 
     /* ===== MODALS ===== */
+    body.modal-open,
+    body.modal-open #app,
+    body.modal-open .app-shell,
+    body.modal-open .screen {
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+    }
+    body.modal-open .screen.active {
+      touch-action: none !important;
+    }
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1058,8 +1068,43 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
+      overscroll-behavior: contain;
+      touch-action: none;
     }
     .modal-backdrop.open { display: flex; }
+    .modal-backdrop .modal-card {
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+    }
+    #invoiceBody, #adminNotifList {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+    }
+    @media print {
+      body * { visibility: hidden !important; }
+      #invoiceModal, #invoiceModal #invoiceBody, #invoiceModal #invoiceBody * {
+        visibility: visible !important;
+      }
+      #invoiceModal {
+        position: static !important;
+        display: block !important;
+        background: #fff !important;
+        padding: 0 !important;
+      }
+      #invoiceModal .modal-card {
+        box-shadow: none !important;
+        max-width: 100% !important;
+        max-height: none !important;
+        border-radius: 0 !important;
+        padding: 12px !important;
+      }
+      #invoiceModal .modal-close,
+      #invoiceModal .invoice-footer-btns {
+        display: none !important;
+      }
+    }
     .modal-card {
       position: relative;
       width: 100%;
@@ -1654,14 +1699,21 @@
         <div id="addressesList"></div>
         <div class="list-card">
           <strong style="display:block; margin-bottom:10px;" id="addrFormHeading" data-i18n="addNewAddress">إضافة عنوان جديد</strong>
-          <button type="button" id="gpsLocateBtn" onclick="pickExactGpsLocation()" class="btn-green-outline" style="height:44px; font-size:13.5px; margin-bottom:10px; display:flex; align-items:center; justify-content:center; gap:6px;">
-            <span>📍 تحديد موقعي الدقيق (Google Maps)</span>
+          <label class="field-label">البحث عن موقع التوصيل في خرائط Google</label>
+          <div style="display:flex; gap:6px; margin-bottom:8px;">
+            <input id="mapSearchInput" class="text-input" placeholder="ابحث عن مكان أو معلم للتوصيل إليه..." style="flex:1;" />
+            <button type="button" onclick="searchLocationOnGoogleMaps()" style="border:none; background:#0B56A4; color:#fff; border-radius:10px; padding:0 12px; font-size:12.5px; font-weight:800; cursor:pointer; flex-shrink:0;">🔍 بحث</button>
+          </div>
+          <button type="button" id="gpsLocateBtn" onclick="pickExactGpsLocation()" class="btn-green-outline" style="height:42px; font-size:13px; margin-bottom:8px; display:flex; align-items:center; justify-content:center; gap:6px;">
+            <span>📍 أو تحديد موقعي الحالي (GPS)</span>
           </button>
-          <div id="gpsStatusText" style="font-size:12px; color:var(--green); font-weight:700; margin:-4px 0 10px; display:none;"></div>
-          <label class="field-label">المنطقة / الحي <span class="req">*</span></label>
+          <label class="field-label">رابط الموقع من Google Maps (اختياري)</label>
+          <input id="addrMapLinkInput" class="text-input" dir="ltr" style="text-align:left; font-size:12.5px; margin-bottom:6px;" placeholder="https://maps.google.com/..." />
+          <div id="gpsStatusText" style="font-size:12px; color:var(--green); font-weight:700; margin:0 0 10px; display:none;"></div>
+          <label class="field-label">الحي <span class="req">*</span></label>
           <input id="addrAreaInput" class="text-input" placeholder="مثال: ماركا الجنوبية" style="margin-bottom:8px;" />
-          <label class="field-label">اسم الشارع <span class="req">*</span></label>
-          <input id="addrStreetInput" class="text-input" placeholder="مثال: شارع السلوى" style="margin-bottom:8px;" />
+          <label class="field-label">اسم الشارع <span style="font-weight:600; color:#94a3b8;">(اختياري)</span></label>
+          <input id="addrStreetInput" class="text-input" placeholder="اختياري — مثال: شارع السلوى" style="margin-bottom:8px;" />
           <label class="field-label">رقم البناية / الشقة <span class="req">*</span></label>
           <input id="addrBuildingInput" class="text-input" placeholder="مثال: بناية 12 - طابق 2" style="margin-bottom:8px;" />
           <label class="field-label">رقم الهاتف للتواصل <span class="req">*</span></label>
@@ -1896,9 +1948,12 @@
       <div class="modal-card" style="text-align:right; max-height:84vh; display:flex; flex-direction:column; padding:18px 16px;">
         <button class="modal-close" onclick="closeModal('invoiceModal')">×</button>
         <div id="invoiceBody" style="overflow-y:auto; flex:1;"></div>
-        <div style="display:flex; gap:8px; margin-top:12px;">
-          <button id="invoicePrintBtn" class="btn-green" style="height:42px; font-size:14px; display:none;" onclick="window.print()">طباعة / حفظ PDF</button>
-          <button class="btn-green-outline" style="height:42px; font-size:14px;" onclick="closeModal('invoiceModal')">إغلاق</button>
+        <div class="invoice-footer-btns" style="display:flex; gap:8px; margin-top:12px; flex-shrink:0;">
+          <div id="invoiceAdminActions" style="display:none; gap:6px; flex:1.5;">
+            <button type="button" class="btn-green" style="height:42px; font-size:13px; padding:0 8px;" onclick="printOrderInvoice()">🖨 طباعة</button>
+            <button type="button" class="btn-green" style="height:42px; font-size:13px; padding:0 8px; background:#0B56A4;" onclick="downloadOrderInvoice()">💾 حفظ</button>
+          </div>
+          <button type="button" class="btn-green-outline" style="height:42px; font-size:13.5px; flex:1;" onclick="closeModal('invoiceModal')">إغلاق</button>
         </div>
       </div>
     </div>
@@ -2427,6 +2482,40 @@
 
     /* ===== CART ===== */
 
+    let currentInvoiceOrder = null;
+    let currentInvoiceForAdmin = false;
+
+    function syncModalScrollLock() {
+      const anyOpen = !!document.querySelector('.modal-backdrop.open');
+      document.body.classList.toggle('modal-open', anyOpen);
+    }
+
+    function openModalEl(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('open');
+      syncModalScrollLock();
+    }
+
+    function searchLocationOnGoogleMaps() {
+      const q = (document.getElementById('mapSearchInput').value || '').trim();
+      if (!q) {
+        showToast('اكتب اسم المنطقة أو المكان للبحث في خرائط Google');
+        return;
+      }
+      const searchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+      tempOrderMapUrl = searchUrl;
+      const linkInput = document.getElementById('addrMapLinkInput');
+      if (linkInput) linkInput.value = searchUrl;
+      const areaInput = document.getElementById('addrAreaInput');
+      if (areaInput && !areaInput.value.trim()) areaInput.value = q;
+      const statusEl = document.getElementById('gpsStatusText');
+      if (statusEl) {
+        statusEl.style.display = 'block';
+        statusEl.innerHTML = `تم تجهيز رابط البحث • افتح الخريطة لتأكيد المكان أو الصق رابط النقطة الدقيقة.`;
+      }
+      window.open(searchUrl, '_blank', 'noopener');
+    }
+
     function pickExactGpsLocation() {
       const btn = document.getElementById('gpsLocateBtn');
       const statusEl = document.getElementById('gpsStatusText');
@@ -2441,19 +2530,96 @@
           const lng = pos.coords.longitude.toFixed(6);
           tempOrderCoords = `${lat},${lng}`;
           tempOrderMapUrl = `https://www.google.com/maps?q=${lat},${lng}`;
-          if (btn) btn.innerHTML = '<span>✅ تم تحديد موقعك — اضغط للتحديث</span>';
+          const linkInput = document.getElementById('addrMapLinkInput');
+          if (linkInput) linkInput.value = tempOrderMapUrl;
+          if (btn) btn.innerHTML = '<span>✅ تم تحديد موقعك الحالي — اضغط للتحديث</span>';
           if (statusEl) {
             statusEl.style.display = 'block';
             statusEl.innerHTML = `الموقع جاهز • <a href="${tempOrderMapUrl}" target="_blank" rel="noopener" style="color:var(--blue); text-decoration:underline;">معاينة على خرائط Google</a>`;
           }
-          showToast('تم حفظ موقعك الدقيق بنجاح');
+          showToast('تم حفظ موقعك الحالي بنجاح');
         },
         () => {
-          if (btn) btn.innerHTML = '<span>📍 تحديد موقعي الدقيق (Google Maps)</span>';
-          showToast('يرجى السماح بصلاحية الموقع من إعدادات الهاتف');
+          if (btn) btn.innerHTML = '<span>📍 أو تحديد موقعي الحالي (GPS)</span>';
+          showToast('يرجى السماح بصلاحية الموقع أو استخدم البحث في Google Maps');
         },
         { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
       );
+    }
+
+    function buildPrintableInvoiceHtml(o, forAdmin) {
+      const bodyEl = document.getElementById('invoiceBody');
+      const inner = bodyEl ? bodyEl.innerHTML : '';
+      return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فاتورة طلب #${esc(o ? o.id : '')} - ${esc(state.settings.storeName || 'سوبر ماركت السرسك')}</title>
+  <style>
+    body { font-family: Tahoma, Arial, sans-serif; direction: rtl; background: #f8fafc; margin: 0; padding: 18px; color: #0B1B3B; }
+    .inv-wrap { max-width: 480px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; }
+    table { width: 100%; border-collapse: collapse; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .inv-wrap { border: none; max-width: 100%; padding: 0; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="inv-wrap">${inner}</div>
+  <div class="no-print" style="text-align:center; margin-top:16px;">
+    <button onclick="window.print()" style="background:#18883C; color:#fff; border:none; border-radius:10px; padding:10px 22px; font-size:14px; font-weight:800; cursor:pointer;">🖨 طباعة الفاتورة</button>
+  </div>
+</body>
+</html>`;
+    }
+
+    function printOrderInvoice() {
+      if (!currentInvoiceForAdmin || !currentInvoiceOrder) return;
+      const fullHtml = buildPrintableInvoiceHtml(currentInvoiceOrder, true);
+      try {
+        const w = window.open('', '_blank', 'width=520,height=740');
+        if (w) {
+          w.document.open();
+          w.document.write(fullHtml);
+          w.document.close();
+          w.focus();
+          setTimeout(() => { try { w.print(); } catch (e) {} }, 400);
+          return;
+        }
+      } catch (e) {}
+      try { window.print(); } catch (e) { showToast('تعذّر فتح نافذة الطباعة على هذا الجهاز'); }
+    }
+
+    function downloadOrderInvoice() {
+      if (!currentInvoiceForAdmin || !currentInvoiceOrder) return;
+      const o = currentInvoiceOrder;
+      const fullHtml = buildPrintableInvoiceHtml(o, true);
+      const fileName = `sarsak-invoice-${String(o.id || 'order').replace(/[^a-zA-Z0-9_-]/g, '')}.html`;
+      try {
+        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+        if (navigator.canShare && typeof File !== 'undefined') {
+          const f = new File([blob], fileName, { type: 'text/html' });
+          if (navigator.canShare({ files: [f] })) {
+            navigator.share({ files: [f], title: `فاتورة طلب #${o.id}` }).catch(() => {});
+            showToast('اختر «حفظ في الملفات» لحفظ الفاتورة');
+            return;
+          }
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast('تم حفظ الفاتورة بنجاح ✅');
+      } catch (e) {
+        showToast('تعذّر حفظ الفاتورة — جرّب زر طباعة');
+      }
     }
 
     function openOrderInvoice(orderId, forAdmin) {
@@ -2509,9 +2675,13 @@
           ${forAdmin ? `<div style="display:flex; justify-content:space-between; font-size:12px; color:#15803d; margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1;"><span>صافي ربح الطلب (للإدارة فقط)</span><strong>${fmtPrice(netProfit)} ${esc(state.settings.currency)}</strong></div>` : ''}
         </div>
       `;
-      const _invPrintBtn = document.getElementById('invoicePrintBtn');
-      if (_invPrintBtn) _invPrintBtn.style.display = forAdmin ? '' : 'none';
-      document.getElementById('invoiceModal').classList.add('open');
+      currentInvoiceOrder = o;
+      currentInvoiceForAdmin = !!forAdmin;
+      const _invAdminActs = document.getElementById('invoiceAdminActions');
+      if (_invAdminActs) _invAdminActs.style.display = forAdmin ? 'flex' : 'none';
+      const _invBody = document.getElementById('invoiceBody');
+      if (_invBody) _invBody.scrollTop = 0;
+      openModalEl('invoiceModal');
     }
 
     function playNotifChime() {
@@ -2540,6 +2710,9 @@
       }
       Notification.requestPermission().then(perm => {
         if (perm === 'granted') {
+          try { localStorage.setItem('sarsak_admin_notif_enabled', '1'); } catch (e) {}
+          const nb = document.getElementById('enablePhoneNotifBtn');
+          if (nb) nb.textContent = '🔔 إشعارات الهاتف مفعّلة ✓';
           showToast('تم تفعيل إشعارات الهاتف بنجاح 🔔');
           fireSystemNotification('سوبر ماركت السرسك', 'إشعارات الطلبات الجديدة مفعّلة الآن!');
         } else {
@@ -2948,7 +3121,7 @@
       if (!state.seenPromoPhones.includes(pendingPhone)) {
         state.seenPromoPhones.push(pendingPhone);
         saveState();
-        document.getElementById('promoPopupModal').classList.add('open');
+        openModalEl('promoPopupModal');
       }
     }
 
@@ -3082,12 +3255,16 @@
       const street = (document.getElementById('addrStreetInput').value || '').trim();
       const building = (document.getElementById('addrBuildingInput').value || '').trim();
       const phone = normalizeDigits((document.getElementById('addrPhoneInput').value || '').trim());
-      if (!area || !street || !building || !phone) {
-        showToast('يرجى ملء جميع حقول العنوان الإجبارية');
+      if (!area || !building || !phone) {
+        showToast('يرجى ملء الحي ورقم البناية ورقم الهاتف');
         return;
       }
-      const detail = `${area} - شارع ${street} - بناية ${building} (${phone})`;
-      const savedMapUrl = tempOrderMapUrl || '';
+      const mapLinkEl = document.getElementById('addrMapLinkInput');
+      const pastedMapUrl = mapLinkEl ? (mapLinkEl.value || '').trim() : '';
+      const safeMapUrl = /^https?:\/\//i.test(pastedMapUrl) ? pastedMapUrl : '';
+      const streetPart = street ? ` - شارع ${street}` : '';
+      const detail = `${area}${streetPart} - بناية ${building} (${phone})`;
+      const savedMapUrl = safeMapUrl || tempOrderMapUrl || '';
       const savedCoords = tempOrderCoords || '';
       state.addresses.unshift({ label: area, detail, mapUrl: savedMapUrl, coords: savedCoords });
       persistCurrentUserProfile();
@@ -3095,6 +3272,11 @@
       document.getElementById('addrAreaInput').value = '';
       document.getElementById('addrStreetInput').value = '';
       document.getElementById('addrBuildingInput').value = '';
+      if (mapLinkEl) mapLinkEl.value = '';
+      const msEl = document.getElementById('mapSearchInput');
+      if (msEl) msEl.value = '';
+      const stEl = document.getElementById('gpsStatusText');
+      if (stEl) stEl.style.display = 'none';
 
       if (pendingCheckoutTotals) {
         const { subtotal, delivery, total } = pendingCheckoutTotals;
@@ -3149,14 +3331,14 @@
         }
       }
       document.getElementById('qrSvgWrap').innerHTML = `<svg width="170" height="170" viewBox="0 0 170 170" style="border:1px solid var(--border); border-radius:12px; background:#fff;">${rects}</svg>`;
-      document.getElementById('qrModal').classList.add('open');
+      openModalEl('qrModal');
     }
 
     /* ===== MODALS ===== */
     function openInfoModal(title, body) {
       document.getElementById('infoModalTitle').textContent = title;
       document.getElementById('infoModalBody').textContent = body;
-      document.getElementById('infoModal').classList.add('open');
+      openModalEl('infoModal');
     }
 
     function openConfirm(title, body, cb) {
@@ -3167,11 +3349,13 @@
         closeModal('confirmModal');
         if (confirmCallback) confirmCallback();
       };
-      document.getElementById('confirmModal').classList.add('open');
+      openModalEl('confirmModal');
     }
 
     function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+      syncModalScrollLock();
     }
 
     /* ===== SEPARATE ADMIN LOGIN & DASHBOARD ===== */
@@ -3358,6 +3542,7 @@
       state.adminLoggedIn = false;
       state.activeAdmin = null;
       isFbAdminSession = false;
+      try { localStorage.removeItem('sarsak_admin_notif_enabled'); } catch (e) {}
       if (auth) auth.signOut().catch(() => {});
       saveState();
       goScreen('home');
@@ -3472,7 +3657,7 @@
           <div style="font-size:11px; color:var(--green); font-weight:700; margin-top:4px;">${n.type === 'order' ? 'اضغط لفتح الطلب ←' : 'اضغط لعرض معلومات الزبون ←'}</div>
         </button>
       `).join('') : `<div style="text-align:center; color:var(--muted); padding:26px 0;">لا توجد إشعارات جديدة</div>`;
-      document.getElementById('adminNotifModal').classList.add('open');
+      openModalEl('adminNotifModal');
     }
 
     function handleAdminNotifClick(id) {
@@ -4046,6 +4231,9 @@
         fbConnected = true;
 
         if (auth) {
+          if (firebase.auth && firebase.auth.Auth && firebase.auth.Auth.Persistence) {
+            auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+          }
           auth.onAuthStateChanged(fbUser => {
             if (!fbUser) {
               isFbAdminSession = false;
