@@ -3070,7 +3070,11 @@
             state.activeAdmin = { user: pendingAdminAuth.user, isOwner: true, permissions: pendingAdminAuth.permissions };
             pendingAdminAuth = null;
             saveState();
-            attachProtectedListeners();
+            if (auth.currentUser && auth.currentUser.getIdToken) {
+              auth.currentUser.getIdToken(true).finally(() => attachProtectedListeners(0));
+            } else {
+              attachProtectedListeners(0);
+            }
             showToast('تم تسجيل دخول الأدمن الرئيسي بأمان');
             goScreen('admin');
           })
@@ -3917,8 +3921,7 @@
           items.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
           state.products = items;
           saveStateLocalOnly();
-          renderCurrentProducts();
-          if (currentScreen === 'home') renderHome();
+          refreshCustomerViewsLive();
           if (currentScreen === 'admin' && adminTab === 'products') renderAdmin();
         }, () => {});
 
@@ -3947,34 +3950,92 @@
       }
     }
 
-    function attachProtectedListeners() {
+    function ensureFbUid() {
+      if (currentFbUid) return Promise.resolve(currentFbUid);
+      if (!auth) return Promise.resolve(null);
+      if (auth.currentUser) {
+        currentFbUid = auth.currentUser.uid;
+        return Promise.resolve(currentFbUid);
+      }
+      return auth.signInAnonymously()
+        .then(cred => {
+          currentFbUid = cred && cred.user ? cred.user.uid : null;
+          return currentFbUid;
+        })
+        .catch(() => null);
+    }
+
+    function mergeOrdersList(localList, remoteList) {
+      const map = new Map();
+      (localList || []).forEach(o => { if (o && o.id) map.set(String(o.id), o); });
+      (remoteList || []).forEach(o => { if (o && o.id) map.set(String(o.id), { ...(map.get(String(o.id)) || {}), ...o }); });
+      return Array.from(map.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    }
+
+    function refreshCustomerViewsLive() {
+      if (currentScreen === 'cart') renderCart();
+      if (currentScreen === 'orders') renderOrders();
+      if (currentScreen === 'home') renderHome();
+      if (currentScreen === 'categories') renderCategories();
+      if (currentScreen === 'offers') renderOffers();
+      if (currentScreen === 'favorites') renderFavorites();
+    }
+
+    let firstAdminOrdersLoad = true;
+    let firstAdminNotifsLoad = true;
+
+    function attachProtectedListeners(retryCount) {
       if (!db || !currentFbUid) return;
       if (unsubOrders) { unsubOrders(); unsubOrders = null; }
       if (unsubNotifs) { unsubNotifs(); unsubNotifs = null; }
       if (unsubCustomers) { unsubCustomers(); unsubCustomers = null; }
+      const retries = retryCount || 0;
 
       try {
         if (isFbAdminSession) {
-          // Admin sees ALL orders, notifications, and customer profiles
+          firstAdminOrdersLoad = true;
+          firstAdminNotifsLoad = true;
+
+          // Admin sees ALL orders in real time + live toast when new order arrives!
           unsubOrders = db.collection('orders').onSnapshot(snap => {
             const items = [];
             snap.forEach(d => items.push({ id: d.id, ...d.data() }));
-            items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-            state.orders = items;
+            if (!firstAdminOrdersLoad) {
+              snap.docChanges().forEach(ch => {
+                if (ch.type === 'added') {
+                  const o = ch.doc.data() || {};
+                  showToast(`🛒 طلب جديد وصل الآن #${ch.doc.id} (${o.phone || ''})`);
+                }
+              });
+            }
+            firstAdminOrdersLoad = false;
+            state.orders = items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
             saveStateLocalOnly();
             if (currentScreen === 'cart') renderCart();
             if (currentScreen === 'orders') renderOrders();
             if (currentScreen === 'admin' && (adminTab === 'orders' || adminTab === 'sales')) renderAdmin();
-          }, () => {});
+          }, () => {
+            if (retries < 3) setTimeout(() => attachProtectedListeners(retries + 1), 900);
+          });
 
           unsubNotifs = db.collection('notifications').onSnapshot(snap => {
             const items = [];
             snap.forEach(d => items.push({ id: d.id, ...d.data() }));
-            items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-            state.adminNotifications = items;
+            if (!firstAdminNotifsLoad) {
+              snap.docChanges().forEach(ch => {
+                if (ch.type === 'added') {
+                  const n = ch.doc.data() || {};
+                  if (n.type === 'register') showToast(`👤 ${n.title}: ${n.message || ''}`);
+                }
+              });
+            }
+            firstAdminNotifsLoad = false;
+            state.adminNotifications = items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
             saveStateLocalOnly();
             updateAdminNotifBadge();
-          }, () => {});
+          }, () => {
+            if (retries < 3) setTimeout(() => attachProtectedListeners(retries + 1), 1000);
+          });
 
           unsubCustomers = db.collection('customers').onSnapshot(snap => {
             if (!state.userProfiles) state.userProfiles = {};
@@ -3994,18 +4055,23 @@
             saveStateLocalOnly();
           }, () => {});
         } else {
-          // Customers ONLY read their OWN orders (enforced by Firestore Rules!)
+          // Customer sees their own orders in REAL TIME (status changes pop up instantly!)
           unsubOrders = db.collection('orders').where('ownerUid', '==', currentFbUid).onSnapshot(snap => {
-            const items = [];
-            snap.forEach(d => items.push({ id: d.id, ...d.data() }));
-            items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-            if (items.length) {
-              state.orders = items;
-              saveStateLocalOnly();
-              if (currentScreen === 'cart') renderCart();
-              if (currentScreen === 'orders') renderOrders();
-            }
-          }, () => {});
+            const remoteItems = [];
+            snap.forEach(d => remoteItems.push({ id: d.id, ...d.data() }));
+            snap.docChanges().forEach(ch => {
+              if (ch.type === 'modified') {
+                const upd = ch.doc.data() || {};
+                showToast(`تحديث طلبك #${ch.doc.id}: ${upd.status || ''}`);
+              }
+            });
+            state.orders = mergeOrdersList(state.orders, remoteItems);
+            saveStateLocalOnly();
+            if (currentScreen === 'cart') renderCart();
+            if (currentScreen === 'orders') renderOrders();
+          }, () => {
+            if (retries < 3) setTimeout(() => attachProtectedListeners(retries + 1), 900);
+          });
         }
       } catch (e) {}
     }
@@ -4047,16 +4113,19 @@
 
     function fbSaveOrder(o) {
       if (!db || !o || !o.id) return;
-      try {
-        db.collection('orders').doc(String(o.id)).set({ ...o, ownerUid: o.ownerUid || currentFbUid || 'anon', createdAt: o.createdAt || Date.now() }, { merge: true }).catch(() => {});
-      } catch (e) {}
+      ensureFbUid().then(uid => {
+        const finalUid = o.ownerUid || uid || currentFbUid;
+        if (!finalUid) return;
+        o.ownerUid = finalUid;
+        db.collection('orders').doc(String(o.id)).set({ ...o, ownerUid: finalUid, createdAt: o.createdAt || Date.now() }, { merge: true }).catch(() => {});
+      });
     }
 
     function fbSaveNotification(n) {
       if (!db || !n || !n.id) return;
-      try {
+      ensureFbUid().then(() => {
         db.collection('notifications').doc(String(n.id)).set({ ...n, createdAt: n.createdAt || Date.now() }, { merge: true }).catch(() => {});
-      } catch (e) {}
+      });
     }
 
     function fbDeleteAllNotifications() {
@@ -4070,19 +4139,20 @@
 
     function fbSaveCustomer(phone) {
       if (!db || !phone || !state.userProfiles || !state.userProfiles[phone]) return;
-      try {
+      ensureFbUid().then(uid => {
         const prof = state.userProfiles[phone];
+        if (!prof) return;
         db.collection('customers').doc(String(phone)).set({
           phone: String(phone),
           user: prof.user || {},
           cart: prof.cart || {},
           favorites: prof.favorites || [],
           addresses: prof.addresses || [],
-          ownerUid: currentFbUid || 'anon',
+          ownerUid: uid || currentFbUid || 'anon',
           seenPromo: (state.seenPromoPhones || []).includes(phone),
           updatedAt: Date.now()
         }, { merge: true }).catch(() => {});
-      } catch (e) {}
+      });
     }
 
     initFirebaseSync();
