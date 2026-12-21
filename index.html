@@ -1348,6 +1348,9 @@
       margin-bottom: 10px;
     }
   </style>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -2512,7 +2515,9 @@
         phone: state.user ? state.user.phone : 'زائر'
       };
       persistCurrentUserProfile();
+      order.createdAt = Date.now();
       state.orders.unshift(order);
+      fbSaveOrder(order);
       if (state.user) {
         state.user.points = (state.user.points || 0) + earned;
         state.user.freeDeliveryAvailable = false;
@@ -2791,6 +2796,7 @@
         favorites: [...state.favorites],
         addresses: [...state.addresses]
       };
+      fbSaveCustomer(state.user.phone);
     }
 
     function customerLogout() {
@@ -3037,10 +3043,11 @@
       document.getElementById('adminPinInput').value = '';
       document.getElementById('adminPinConfirmInput').value = '';
       document.getElementById('adminPinError').textContent = '';
-      const isSetup = !info.hasPin;
-      document.getElementById('adminPinTitle').textContent = isSetup ? 'تعيين الرقم السري (لأول مرة)' : 'أدخل الرقم السري للأدمن';
+      const useFbAuth = info.isOwner && Boolean(auth);
+      const isSetup = !useFbAuth && !info.hasPin;
+      document.getElementById('adminPinTitle').textContent = useFbAuth ? 'دخول الأدمن الرئيسي (محمي)' : (isSetup ? 'تعيين الرقم السري (لأول مرة)' : 'أدخل الرقم السري للأدمن');
       document.getElementById('adminPinSub').textContent = (info.isOwner ? 'الأدمن الرئيسي: ' : 'أدمن فرعي: ') + info.user;
-      document.getElementById('adminPinLabel').textContent = isSetup ? 'اختر كلمة سر جديدة' : 'كلمة السر';
+      document.getElementById('adminPinLabel').textContent = useFbAuth ? 'كلمة مرور حساب الأدمن في Firebase' : (isSetup ? 'اختر كلمة سر جديدة' : 'كلمة السر');
       document.getElementById('adminPinConfirmWrap').classList.toggle('hidden', !isSetup);
       document.getElementById('adminPinBtn').textContent = isSetup ? 'حفظ والدخول للإدارة' : 'دخول لوحة الإدارة';
       goScreen('admin-pin');
@@ -3049,9 +3056,29 @@
 
     function submitAdminPin() {
       if (!pendingAdminAuth) return;
-      const pin = normalizeDigits(document.getElementById('adminPinInput').value).trim();
+      const rawPin = document.getElementById('adminPinInput').value.trim();
+      const pin = normalizeDigits(rawPin).trim();
       const err = document.getElementById('adminPinError');
-      if (!pin) { err.textContent = 'أدخل كلمة السر'; return; }
+      if (!rawPin) { err.textContent = 'أدخل كلمة السر'; return; }
+
+      if (pendingAdminAuth.isOwner && auth) {
+        err.textContent = 'جاري التحقق...';
+        auth.signInWithEmailAndPassword(ADMIN_AUTH_EMAIL, rawPin)
+          .then(() => {
+            state.adminLoggedIn = true;
+            isFbAdminSession = true;
+            state.activeAdmin = { user: pendingAdminAuth.user, isOwner: true, permissions: pendingAdminAuth.permissions };
+            pendingAdminAuth = null;
+            saveState();
+            attachProtectedListeners();
+            showToast('تم تسجيل دخول الأدمن الرئيسي بأمان');
+            goScreen('admin');
+          })
+          .catch(() => {
+            err.textContent = 'كلمة مرور Firebase غير صحيحة — تأكد من إنشائها في Authentication';
+          });
+        return;
+      }
 
       if (!pendingAdminAuth.hasPin) {
         const conf = normalizeDigits(document.getElementById('adminPinConfirmInput').value).trim();
@@ -3067,6 +3094,7 @@
         state.activeAdmin = { user: pendingAdminAuth.user, isOwner: pendingAdminAuth.isOwner, permissions: pendingAdminAuth.permissions };
         pendingAdminAuth = null;
         saveState();
+        fbSaveSettings();
         showToast('تم تعيين كلمة السر بنجاح');
         goScreen('admin');
       } else {
@@ -3090,6 +3118,7 @@
       if (!sa) return;
       sa.pin = '';
       saveState();
+      fbSaveSettings();
       renderAdmin();
       showToast('تم مسح كلمة سر الأدمن، سيُطلب منه تعيين كلمة سر جديدة عند دخوله القادم');
     }
@@ -3097,6 +3126,7 @@
     function resetMainAdminPin() {
       state.settings.adminPin = '';
       saveState();
+      fbSaveSettings();
       showToast('تم مسح كلمة السر الرئيسية، ستُطلب منك كلمة سر جديدة عند دخولك القادم');
     }
 
@@ -3154,6 +3184,8 @@
     function adminLogout() {
       state.adminLoggedIn = false;
       state.activeAdmin = null;
+      isFbAdminSession = false;
+      if (auth) auth.signOut().catch(() => {});
       saveState();
       goScreen('home');
     }
@@ -3214,6 +3246,7 @@
       }
       state.settings.admins.push({ id: 'adm_' + Date.now(), user: phone, phone, pin: '', permissions: perms });
       saveState();
+      fbSaveSettings();
       renderAdmin();
       showToast('تمت إضافة الأدمن الفرعي؛ سيُطلب منه إنشاء كلمة سر عند أول دخول');
     }
@@ -3222,6 +3255,7 @@
       if (!Array.isArray(state.settings.admins)) return;
       state.settings.admins = state.settings.admins.filter(a => a.id !== id);
       saveState();
+      fbSaveSettings();
       renderAdmin();
       showToast('تم حذف الأدمن');
     }
@@ -3239,6 +3273,7 @@
         date: new Date().toLocaleDateString('ar-JO'),
         read: false
       });
+      fbSaveNotification(state.adminNotifications[0]);
       if (state.adminNotifications.length > 60) state.adminNotifications = state.adminNotifications.slice(0, 60);
       updateAdminNotifBadge();
     }
@@ -3294,7 +3329,7 @@
     }
 
     function markAllAdminNotifsRead() {
-      (state.adminNotifications || []).forEach(n => n.read = true);
+      (state.adminNotifications || []).forEach(n => { n.read = true; fbSaveNotification(n); });
       saveState();
       updateAdminNotifBadge();
       openAdminNotifications();
@@ -3302,6 +3337,7 @@
 
     function clearAdminNotifs() {
       state.adminNotifications = [];
+      fbDeleteAllNotifications();
       saveState();
       updateAdminNotifBadge();
       openAdminNotifications();
@@ -3646,6 +3682,7 @@
           p.featured = discountPct > 0 || p.featured;
           if (tempProductImage) p.image = tempProductImage;
         }
+        fbSaveProduct(p);
         editingProductId = null;
       } else {
         state.products.unshift({
@@ -3656,6 +3693,8 @@
       }
       tempProductImage = '';
       saveState();
+      fbSaveSettings();
+      if (state.products[0]) fbSaveProduct(state.products[0]);
       renderAdmin();
       renderHome();
       showToast('تم حفظ الصنف');
@@ -3677,6 +3716,7 @@
     function deleteAdminProduct(id) {
       state.products = state.products.filter(p => p.id !== id);
       delete state.cart[id];
+      fbDeleteProduct(id);
       saveState();
       updateCartBadge();
       renderAdmin();
@@ -3717,6 +3757,7 @@
       });
       tempPromoImage = '';
       saveState();
+      if (state.promos[0]) fbSavePromo(state.promos[0]);
       renderAdmin();
       renderHero();
       showToast('تمت إضافة الإعلان');
@@ -3724,6 +3765,7 @@
 
     function deleteAdminPromo(id) {
       state.promos = state.promos.filter(p => p.id !== id);
+      fbDeletePromo(id);
       saveState();
       renderAdmin();
       renderHero();
@@ -3732,6 +3774,7 @@
     function updateOrderStatus(idx, st) {
       if (state.orders[idx]) {
         state.orders[idx].status = st;
+        fbSaveOrder(state.orders[idx]);
         saveState();
         showToast('تم تحديث حالة الطلب');
       }
@@ -3744,6 +3787,7 @@
       state.settings.adminPhone = normalizeDigits(document.getElementById('stAdminPhone').value).trim() || '0772979494';
       state.settings.adminPass = normalizeDigits(document.getElementById('stPass').value).trim() || '1234';
       saveState();
+      fbSaveSettings();
       renderAll();
       showToast('تم حفظ الإعدادات');
     }
@@ -3793,6 +3837,255 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') saveState();
     });
+
+
+    // ===== FIREBASE CLOUD FIRESTORE REAL-TIME SYNC =====
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBiJEAYTnLVGW2JeBF7a7P1lqta8RArZQw",
+      authDomain: "sarsak-mall.firebaseapp.com",
+      projectId: "sarsak-mall",
+      storageBucket: "sarsak-mall.firebasestorage.app",
+      messagingSenderId: "401902413641",
+      appId: "1:401902413641:web:8b18e8d63686d646441c98",
+      measurementId: "G-4T303HLC3W"
+    };
+
+    const ADMIN_AUTH_EMAIL = 'osamashdefat1994@gmail.com';
+    let db = null;
+    let auth = null;
+    let currentFbUid = null;
+    let isFbAdminSession = false;
+    let fbConnected = false;
+    let unsubOrders = null;
+    let unsubNotifs = null;
+    let unsubCustomers = null;
+
+    function initFirebaseSync() {
+      if (!window.firebase || !firebase.firestore) return;
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+        db = firebase.firestore();
+        auth = firebase.auth ? firebase.auth() : null;
+        fbConnected = true;
+
+        if (auth) {
+          auth.onAuthStateChanged(fbUser => {
+            if (!fbUser) {
+              isFbAdminSession = false;
+              currentFbUid = null;
+              auth.signInAnonymously().catch(() => {});
+              return;
+            }
+            currentFbUid = fbUser.uid;
+            isFbAdminSession = Boolean(fbUser.email && fbUser.email.toLowerCase() === ADMIN_AUTH_EMAIL.toLowerCase());
+            attachProtectedListeners();
+          });
+        }
+
+        // 1. Live Store Settings listener
+        db.collection('store').doc('settings').onSnapshot(doc => {
+          if (doc.exists) {
+            const data = doc.data() || {};
+            state.settings = {
+              ...state.settings,
+              ...data,
+              categoryImages: { ...(state.settings.categoryImages || {}), ...(data.categoryImages || {}) },
+              admins: Array.isArray(data.admins) ? data.admins : (state.settings.admins || []),
+              categories: Array.isArray(data.categories) && data.categories.length ? data.categories : state.settings.categories
+            };
+            saveStateLocalOnly();
+            renderAll();
+            if (currentScreen === 'admin' && adminTab === 'settings') renderAdmin();
+          } else {
+            fbSaveSettings();
+          }
+        }, () => {});
+
+        // 2. Live Products listener (auto-seed defaults if empty once)
+        let productsSeededCheck = false;
+        db.collection('products').onSnapshot(snap => {
+          if (snap.empty) {
+            if (!productsSeededCheck) {
+              productsSeededCheck = true;
+              (state.products || []).forEach(p => fbSaveProduct(p));
+            }
+            return;
+          }
+          productsSeededCheck = true;
+          const items = [];
+          snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+          items.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+          state.products = items;
+          saveStateLocalOnly();
+          renderCurrentProducts();
+          if (currentScreen === 'home') renderHome();
+          if (currentScreen === 'admin' && adminTab === 'products') renderAdmin();
+        }, () => {});
+
+        // 3. Live Promos listener
+        let promosSeededCheck = false;
+        db.collection('promos').onSnapshot(snap => {
+          if (snap.empty) {
+            if (!promosSeededCheck) {
+              promosSeededCheck = true;
+              (state.promos || []).forEach(pr => fbSavePromo(pr));
+            }
+            return;
+          }
+          promosSeededCheck = true;
+          const items = [];
+          snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+          items.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+          state.promos = items;
+          saveStateLocalOnly();
+          if (currentScreen === 'home') renderHero();
+          if (currentScreen === 'admin' && adminTab === 'promos') renderAdmin();
+        }, () => {});
+
+      } catch (e) {
+        fbConnected = false;
+      }
+    }
+
+    function attachProtectedListeners() {
+      if (!db || !currentFbUid) return;
+      if (unsubOrders) { unsubOrders(); unsubOrders = null; }
+      if (unsubNotifs) { unsubNotifs(); unsubNotifs = null; }
+      if (unsubCustomers) { unsubCustomers(); unsubCustomers = null; }
+
+      try {
+        if (isFbAdminSession) {
+          // Admin sees ALL orders, notifications, and customer profiles
+          unsubOrders = db.collection('orders').onSnapshot(snap => {
+            const items = [];
+            snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+            items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            state.orders = items;
+            saveStateLocalOnly();
+            if (currentScreen === 'cart') renderCart();
+            if (currentScreen === 'orders') renderOrders();
+            if (currentScreen === 'admin' && (adminTab === 'orders' || adminTab === 'sales')) renderAdmin();
+          }, () => {});
+
+          unsubNotifs = db.collection('notifications').onSnapshot(snap => {
+            const items = [];
+            snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+            items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            state.adminNotifications = items;
+            saveStateLocalOnly();
+            updateAdminNotifBadge();
+          }, () => {});
+
+          unsubCustomers = db.collection('customers').onSnapshot(snap => {
+            if (!state.userProfiles) state.userProfiles = {};
+            snap.forEach(d => {
+              const c = d.data() || {};
+              const ph = c.phone || d.id;
+              if (ph) {
+                state.userProfiles[ph] = {
+                  user: c.user || { phone: ph },
+                  cart: c.cart || {},
+                  favorites: Array.isArray(c.favorites) ? c.favorites : [],
+                  addresses: Array.isArray(c.addresses) ? c.addresses : []
+                };
+                if (c.seenPromo && !state.seenPromoPhones.includes(ph)) state.seenPromoPhones.push(ph);
+              }
+            });
+            saveStateLocalOnly();
+          }, () => {});
+        } else {
+          // Customers ONLY read their OWN orders (enforced by Firestore Rules!)
+          unsubOrders = db.collection('orders').where('ownerUid', '==', currentFbUid).onSnapshot(snap => {
+            const items = [];
+            snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+            items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            if (items.length) {
+              state.orders = items;
+              saveStateLocalOnly();
+              if (currentScreen === 'cart') renderCart();
+              if (currentScreen === 'orders') renderOrders();
+            }
+          }, () => {});
+        }
+      } catch (e) {}
+    }
+
+    function saveStateLocalOnly() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function fbSaveSettings() {
+      if (!db) return;
+      try {
+        db.collection('store').doc('settings').set({ ...state.settings, updatedAt: Date.now() }, { merge: true }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function fbSaveProduct(p) {
+      if (!db || !p || !p.id) return;
+      try {
+        db.collection('products').doc(String(p.id)).set({ ...p, updatedAt: Date.now() }, { merge: true }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function fbDeleteProduct(id) {
+      if (!db || !id) return;
+      try { db.collection('products').doc(String(id)).delete().catch(() => {}); } catch (e) {}
+    }
+
+    function fbSavePromo(pr) {
+      if (!db || !pr || !pr.id) return;
+      try {
+        db.collection('promos').doc(String(pr.id)).set({ ...pr, updatedAt: Date.now() }, { merge: true }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function fbDeletePromo(id) {
+      if (!db || !id) return;
+      try { db.collection('promos').doc(String(id)).delete().catch(() => {}); } catch (e) {}
+    }
+
+    function fbSaveOrder(o) {
+      if (!db || !o || !o.id) return;
+      try {
+        db.collection('orders').doc(String(o.id)).set({ ...o, ownerUid: o.ownerUid || currentFbUid || 'anon', createdAt: o.createdAt || Date.now() }, { merge: true }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function fbSaveNotification(n) {
+      if (!db || !n || !n.id) return;
+      try {
+        db.collection('notifications').doc(String(n.id)).set({ ...n, createdAt: n.createdAt || Date.now() }, { merge: true }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function fbDeleteAllNotifications() {
+      if (!db) return;
+      try {
+        db.collection('notifications').get().then(snap => {
+          snap.forEach(d => d.ref.delete().catch(() => {}));
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function fbSaveCustomer(phone) {
+      if (!db || !phone || !state.userProfiles || !state.userProfiles[phone]) return;
+      try {
+        const prof = state.userProfiles[phone];
+        db.collection('customers').doc(String(phone)).set({
+          phone: String(phone),
+          user: prof.user || {},
+          cart: prof.cart || {},
+          favorites: prof.favorites || [],
+          addresses: prof.addresses || [],
+          ownerUid: currentFbUid || 'anon',
+          seenPromo: (state.seenPromoPhones || []).includes(phone),
+          updatedAt: Date.now()
+        }, { merge: true }).catch(() => {});
+      } catch (e) {}
+    }
+
+    initFirebaseSync();
 
     // ===== PWA (Manifest + Service Worker + Smart Install Banner) =====
     let deferredInstallPrompt = null;
