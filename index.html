@@ -1694,7 +1694,7 @@
       </header>
       <div style="padding:16px;">
         <div id="checkoutAddrNotice" class="hidden" style="background:var(--green-soft); color:var(--green); padding:10px 12px; border-radius:12px; font-size:13px; font-weight:700; margin-bottom:12px;">
-          يرجى تعبئة جميع حقول العنوان الإجبارية لإتمام الطلب
+          أدخل رقم البناية ورقم الهاتف أو اختر موقعك على الخريطة لإتمام الطلب (الحي والشارع اختياريان)
         </div>
         <div id="addressesList"></div>
         <div class="list-card">
@@ -1710,7 +1710,7 @@
           <label class="field-label">رابط الموقع من Google Maps (اختياري)</label>
           <input id="addrMapLinkInput" class="text-input" dir="ltr" style="text-align:left; font-size:12.5px; margin-bottom:6px;" placeholder="https://maps.google.com/..." />
           <div id="gpsStatusText" style="font-size:12px; color:var(--green); font-weight:700; margin:0 0 10px; display:none;"></div>
-          <label class="field-label">الحي <span class="req">*</span></label>
+          <label class="field-label">الحي <span style="font-weight:600; color:#94a3b8;">(اختياري)</span></label>
           <input id="addrAreaInput" class="text-input" placeholder="مثال: ماركا الجنوبية" style="margin-bottom:8px;" />
           <label class="field-label">اسم الشارع <span style="font-weight:600; color:#94a3b8;">(اختياري)</span></label>
           <input id="addrStreetInput" class="text-input" placeholder="اختياري — مثال: شارع السلوى" style="margin-bottom:8px;" />
@@ -1718,7 +1718,7 @@
           <input id="addrBuildingInput" class="text-input" placeholder="مثال: بناية 12 - طابق 2" style="margin-bottom:8px;" />
           <label class="field-label">رقم الهاتف للتواصل <span class="req">*</span></label>
           <input id="addrPhoneInput" class="text-input" dir="ltr" style="text-align:right; margin-bottom:10px;" placeholder="07XXXXXXXX" />
-          <button id="addrSubmitBtn" class="btn-green" onclick="submitAddressForm()" data-i18n="saveAddress">حفظ العنوان</button>
+          <button id="addrSubmitBtn" class="btn-green" onclick="submitAddressForm()" >+ حفظ العنوان</button>
         </div>
       </div>
     </section>
@@ -3219,7 +3219,7 @@
       const headingEl = document.getElementById('addrFormHeading');
       if (titleEl) titleEl.textContent = isCheckout ? 'عنوان التوصيل' : t('addresses');
       if (noticeEl) noticeEl.classList.toggle('hidden', !isCheckout);
-      if (btnEl) btnEl.textContent = isCheckout ? 'تأكيد وإرسال الطلب' : t('saveAddress');
+      if (btnEl) btnEl.textContent = isCheckout ? '+ حفظ العنوان وتأكيد الطلب' : '+ حفظ العنوان';
       if (headingEl) headingEl.textContent = isCheckout ? 'أدخل بيانات عنوان التوصيل' : t('addNewAddress');
       const phoneInput = document.getElementById('addrPhoneInput');
       if (phoneInput && !phoneInput.value && state.user) phoneInput.value = state.user.phone || '';
@@ -3255,18 +3255,22 @@
       const street = (document.getElementById('addrStreetInput').value || '').trim();
       const building = (document.getElementById('addrBuildingInput').value || '').trim();
       const phone = normalizeDigits((document.getElementById('addrPhoneInput').value || '').trim());
-      if (!area || !building || !phone) {
-        showToast('يرجى ملء الحي ورقم البناية ورقم الهاتف');
+      if (!building || !phone) {
+        showToast('يرجى إدخال رقم البناية ورقم الهاتف');
         return;
       }
       const mapLinkEl = document.getElementById('addrMapLinkInput');
       const pastedMapUrl = mapLinkEl ? (mapLinkEl.value || '').trim() : '';
       const safeMapUrl = /^https?:\/\//i.test(pastedMapUrl) ? pastedMapUrl : '';
-      const streetPart = street ? ` - شارع ${street}` : '';
-      const detail = `${area}${streetPart} - بناية ${building} (${phone})`;
+      const parts = [];
+      if (area) parts.push(area);
+      if (street) parts.push(`شارع ${street}`);
+      parts.push(`بناية ${building}`);
+      const detail = `${parts.join(' - ')} (${phone})`;
       const savedMapUrl = safeMapUrl || tempOrderMapUrl || '';
       const savedCoords = tempOrderCoords || '';
-      state.addresses.unshift({ label: area, detail, mapUrl: savedMapUrl, coords: savedCoords });
+      const label = area || 'موقع توصيل';
+      state.addresses.unshift({ label, detail, mapUrl: savedMapUrl, coords: savedCoords });
       persistCurrentUserProfile();
       saveState();
       document.getElementById('addrAreaInput').value = '';
@@ -4569,7 +4573,7 @@
               });
             });
             checkForAppUpdate();
-            setInterval(checkForAppUpdate, 180000);
+            setInterval(checkForAppUpdate, 10000);
           })
           .catch(() => {});
       });
